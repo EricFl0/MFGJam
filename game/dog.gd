@@ -6,6 +6,7 @@ var mouse_inside := false
 
 
 @export var speed : int = 200
+@export var animal_picture: Sprite2D	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:

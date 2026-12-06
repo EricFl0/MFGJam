@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dw75727kylrs"]
+
+[ext_resource type="Script" uid="uid://dob248uf3rk3u" path="res://Scripts/game_logic.gd" id="1_4o3tx"]
+
+[node name="GameLogic" type="Node" unique_id=650271833]
+script = ExtResource("1_4o3tx")
+
+[node name="Timer" type="Timer" parent="." unique_id=1160747785]
+wait_time = 0.161
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
