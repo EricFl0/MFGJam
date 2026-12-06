@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cee37f34p1187"]
 
-[ext_resource type="PackedScene" uid="uid://ch4g8bdhbv26c" path="res://stopwatchLabel.tscn" id="1_0e48y"]
-[ext_resource type="PackedScene" uid="uid://ejcqmp7ruw2j" path="res://dog.tscn" id="1_wtcfe"]
-[ext_resource type="PackedScene" uid="uid://camv6vbbu53xb" path="res://stopwatch.tscn" id="3_epypp"]
-[ext_resource type="PackedScene" uid="uid://cf7irx0lg8hd7" path="res://animal_spawner.tscn" id="4_0hol4"]
+[ext_resource type="PackedScene" uid="uid://ch4g8bdhbv26c" path="res://Scenes/stopwatchLabel.tscn" id="1_6whob"]
+[ext_resource type="PackedScene" uid="uid://ejcqmp7ruw2j" path="res://Scenes/dog.tscn" id="2_u7krg"]
+[ext_resource type="PackedScene" uid="uid://camv6vbbu53xb" path="res://Scenes/stopwatch.tscn" id="3_tx0tn"]
+[ext_resource type="PackedScene" uid="uid://cf7irx0lg8hd7" path="res://Scenes/animal_spawner.tscn" id="4_wjtap"]
 
 [sub_resource type="Gradient" id="Gradient_fq7p6"]
 
@@ -16,7 +16,7 @@ size = Vector2(1154, 23.5)
 
 [node name="Arena" type="Node2D" unique_id=1820623458]
 
-[node name="Control" parent="." unique_id=304929429 instance=ExtResource("1_0e48y")]
+[node name="Control" parent="." unique_id=304929429 instance=ExtResource("1_6whob")]
 offset_left = 361.0
 offset_top = 237.0
 offset_right = 361.0
@@ -79,9 +79,9 @@ texture = SubResource("GradientTexture2D_1247e")
 position = Vector2(576, 12.75)
 shape = SubResource("RectangleShape2D_qabgp")
 
-[node name="Dog" parent="." unique_id=2138774340 instance=ExtResource("1_wtcfe")]
+[node name="Dog" parent="." unique_id=2138774340 instance=ExtResource("2_u7krg")]
 position = Vector2(361, 237)
 
-[node name="Stopwatch" parent="." unique_id=1158866461 instance=ExtResource("3_epypp")]
+[node name="Stopwatch" parent="." unique_id=1158866461 instance=ExtResource("3_tx0tn")]
 
-[node name="AnimalSpawner" parent="." unique_id=124832496 instance=ExtResource("4_0hol4")]
+[node name="AnimalSpawner" parent="." unique_id=124832496 instance=ExtResource("4_wjtap")]

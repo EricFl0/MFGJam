@@ -1,6 +1,6 @@
 extends Node
 
-const dog_scene = preload("res://dog.tscn")
+const dog_scene = preload("res://Scenes/dog.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
