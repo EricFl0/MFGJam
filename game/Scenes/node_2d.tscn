@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ejcqmp7ruw2j" path="res://Scenes/dog.tscn" id="2_u7krg"]
 [ext_resource type="PackedScene" uid="uid://camv6vbbu53xb" path="res://Scenes/stopwatch.tscn" id="3_tx0tn"]
 [ext_resource type="PackedScene" uid="uid://cf7irx0lg8hd7" path="res://Scenes/animal_spawner.tscn" id="4_wjtap"]
+[ext_resource type="PackedScene" uid="uid://b6uv8r3ysb7f5" path="res://Scenes/mousehandler.tscn" id="5_u7krg"]
 
 [sub_resource type="Gradient" id="Gradient_fq7p6"]
 
@@ -85,3 +86,5 @@ position = Vector2(361, 237)
 [node name="Stopwatch" parent="." unique_id=1158866461 instance=ExtResource("3_tx0tn")]
 
 [node name="AnimalSpawner" parent="." unique_id=124832496 instance=ExtResource("4_wjtap")]
+
+[node name="Mousehandler" parent="." unique_id=112744079 instance=ExtResource("5_u7krg")]
