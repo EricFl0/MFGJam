@@ -15,6 +15,9 @@ func _process(_delta: float) -> void:
 func _on_timer_timeout() -> void:
 	print("times up")
 	
+	var dog = dog_scene.instantiate()
+	dog.position = Vector2(200, 200)
+	add_child(dog)
 
 	
 
