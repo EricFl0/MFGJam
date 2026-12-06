@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://ejcqmp7ruw2j"]
+
+[ext_resource type="Texture2D" uid="uid://btjbwmdyec2cb" path="res://assets/listentohimdogh.jpg" id="1_c5eso"]
+[ext_resource type="Script" uid="uid://h1jhhifd7w6b" path="res://dog.gd" id="1_kb3ao"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qabgp"]
+size = Vector2(217, 135)
+
+[node name="Dog" type="Node2D" unique_id=2138774340]
+script = ExtResource("1_kb3ao")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=29102862]
+rotation = -0.008327235
+scale = Vector2(0.20627376, 0.20178041)
+texture = ExtResource("1_c5eso")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1873025977]
+position = Vector2(0, -1)
+input_pickable = true
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1629116758]
+position = Vector2(0.5, -0.5)
+shape = SubResource("RectangleShape2D_qabgp")
+
+[connection signal="input_event" from="RigidBody2D" to="." method="_on_rigid_body_2d_input_event"]
+[connection signal="mouse_shape_entered" from="RigidBody2D" to="." method="_on_rigid_body_2d_mouse_shape_entered"]
+[connection signal="mouse_shape_exited" from="RigidBody2D" to="." method="_on_rigid_body_2d_mouse_shape_exited"]
