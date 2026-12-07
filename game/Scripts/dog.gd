@@ -12,7 +12,7 @@ var mouse_inside := false
 @onready var sprite = $Sprite2D
 
 func _ready() -> void:
-	deform()
+	sprite.material = sprite.material.duplicate()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -51,7 +51,7 @@ func _on_rigid_body_2d_input_event(_viewport: Node, event: InputEvent, _shape_id
 
 func deform():
 
-	var duration = 0.8
+	var duration = randf_range(0.5, 1.2)
 	var tween = get_tree().create_tween().bind_node(self).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT).set_loops()
 	tween.tween_property(sprite.material, "shader_parameter/deformation", Vector2(0.2, 0), duration);
 	tween.tween_property(sprite.material, "shader_parameter/deformation", Vector2.ZERO, 0.2).set_trans(Tween.TRANS_SINE) 

@@ -16,8 +16,9 @@ func _on_timer_timeout() -> void:
 	print("times up")
 	
 	var dog = dog_scene.instantiate()
-	dog.position = Vector2(200, 200)
+	dog.position = Vector2(randf_range(200, 700), 500)
 	add_child(dog)
+	dog.deform()
 
 	
 

@@ -18,7 +18,7 @@ fill_from = Vector2(1, 0)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qabgp"]
 size = Vector2(1154, 23.5)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1247e"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v7gqg"]
 shader = ExtResource("3_v7gqg")
 shader_parameter/deformation = Vector2(0, 0)
 shader_parameter/sideWaysDeformationFactor = 0.0
@@ -97,7 +97,7 @@ position = Vector2(361, 237)
 script = ExtResource("2_wjtap")
 
 [node name="Sprite2D" type="Sprite2D" parent="Dog" unique_id=29102862]
-material = SubResource("ShaderMaterial_1247e")
+material = SubResource("ShaderMaterial_v7gqg")
 rotation = -0.008327235
 scale = Vector2(0.20627376, 0.20178041)
 texture = ExtResource("4_chwn1")
