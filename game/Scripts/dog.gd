@@ -6,7 +6,13 @@ var mouse_inside := false
 
 
 @export var speed : int = 200
-@export var animal_picture: Sprite2D	
+@export var animal_picture: Texture	
+
+
+@onready var sprite = $Sprite2D
+
+func _ready() -> void:
+	deform()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -15,12 +21,10 @@ func _process(_delta: float) -> void:
 	else:
 		position = position+ Vector2.UP
 	
+	
 
 	
 
-func _randomDirection():
-	pass
-	
 
 
 func _on_rigid_body_2d_mouse_shape_entered(_shape_idx: int) -> void:
@@ -41,3 +45,15 @@ func _on_rigid_body_2d_input_event(_viewport: Node, event: InputEvent, _shape_id
 			dragging = true
 		else:
 			dragging = false
+			
+
+
+
+func deform():
+
+	var duration = 1
+	var tween = get_tree().create_tween().bind_node(self).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT).set_loops()
+	tween.tween_property(sprite.material, "shader_parameter/deformation", Vector2(0.2, 0), duration);
+	tween.tween_property(sprite.material, "shader_parameter/deformation", Vector2.ZERO, 0.2).set_trans(Tween.TRANS_SINE) 
+	tween.tween_property(sprite.material, "shader_parameter/deformation", Vector2(0, 0.2), duration); 
+	tween.tween_property(sprite.material, "shader_parameter/deformation", Vector2.ZERO, 0.2).set_trans(Tween.TRANS_SINE) 

@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://cee37f34p1187"]
 
 [ext_resource type="PackedScene" uid="uid://ch4g8bdhbv26c" path="res://Scenes/stopwatchLabel.tscn" id="1_6whob"]
-[ext_resource type="PackedScene" uid="uid://ejcqmp7ruw2j" path="res://Scenes/dog.tscn" id="2_u7krg"]
+[ext_resource type="Script" uid="uid://h1jhhifd7w6b" path="res://Scripts/dog.gd" id="2_wjtap"]
 [ext_resource type="PackedScene" uid="uid://camv6vbbu53xb" path="res://Scenes/stopwatch.tscn" id="3_tx0tn"]
+[ext_resource type="Shader" uid="uid://cfvqpfnr3lqef" path="res://Shader/dog.gdshader" id="3_v7gqg"]
+[ext_resource type="Texture2D" uid="uid://dab1ibemftl6g" path="res://assets/dog.png" id="4_chwn1"]
 [ext_resource type="PackedScene" uid="uid://cf7irx0lg8hd7" path="res://Scenes/animal_spawner.tscn" id="4_wjtap"]
 [ext_resource type="PackedScene" uid="uid://b6uv8r3ysb7f5" path="res://Scenes/mousehandler.tscn" id="5_u7krg"]
 
@@ -14,6 +16,15 @@ fill_from = Vector2(1, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qabgp"]
 size = Vector2(1154, 23.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1247e"]
+shader = ExtResource("3_v7gqg")
+shader_parameter/deformation = Vector2(0, 0)
+shader_parameter/sideWaysDeformationFactor = 5.0
+shader_parameter/knockbackFactor = 0.4
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hvaui"]
+size = Vector2(217, 135)
 
 [node name="Arena" type="Node2D" unique_id=1820623458]
 
@@ -80,11 +91,33 @@ texture = SubResource("GradientTexture2D_1247e")
 position = Vector2(576, 12.75)
 shape = SubResource("RectangleShape2D_qabgp")
 
-[node name="Dog" parent="." unique_id=2138774340 instance=ExtResource("2_u7krg")]
+[node name="Dog" type="Node2D" parent="." unique_id=2138774340]
 position = Vector2(361, 237)
+script = ExtResource("2_wjtap")
+
+[node name="Sprite2D" type="Sprite2D" parent="Dog" unique_id=29102862]
+material = SubResource("ShaderMaterial_1247e")
+rotation = -0.008327235
+scale = Vector2(0.20627376, 0.20178041)
+texture = ExtResource("4_chwn1")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="Dog" unique_id=1873025977]
+position = Vector2(0, -1)
+input_pickable = true
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dog/RigidBody2D" unique_id=1629116758]
+position = Vector2(0.5, -0.5)
+shape = SubResource("RectangleShape2D_hvaui")
 
 [node name="Stopwatch" parent="." unique_id=1158866461 instance=ExtResource("3_tx0tn")]
 
 [node name="AnimalSpawner" parent="." unique_id=124832496 instance=ExtResource("4_wjtap")]
 
 [node name="Mousehandler" parent="." unique_id=112744079 instance=ExtResource("5_u7krg")]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1082793906]
+
+[connection signal="input_event" from="Dog/RigidBody2D" to="Dog" method="_on_rigid_body_2d_input_event"]
+[connection signal="mouse_shape_entered" from="Dog/RigidBody2D" to="Dog" method="_on_rigid_body_2d_mouse_shape_entered"]
+[connection signal="mouse_shape_exited" from="Dog/RigidBody2D" to="Dog" method="_on_rigid_body_2d_mouse_shape_exited"]
