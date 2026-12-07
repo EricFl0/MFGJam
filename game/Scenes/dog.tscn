@@ -10,6 +10,10 @@ shader_parameter/deformation = Vector2(0, 0)
 shader_parameter/sideWaysDeformationFactor = 0.0
 shader_parameter/knockbackFactor = 0.0
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2gra4"]
+friction = 0.0
+bounce = 1.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hvaui"]
 size = Vector2(217, 135)
 
@@ -25,7 +29,9 @@ texture = ExtResource("3_y1yv2")
 [node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1873025977]
 position = Vector2(0, -1)
 input_pickable = true
+physics_material_override = SubResource("PhysicsMaterial_2gra4")
 gravity_scale = 0.0
+lock_rotation = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1629116758]
 position = Vector2(0.5, -0.5)

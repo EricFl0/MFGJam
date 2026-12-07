@@ -4,56 +4,52 @@ var dragging := false
 var mouse_offset := Vector2.ZERO
 var mouse_inside := false
 
+@export var speed: int = 200
+@export var animal_picture: Texture
 
-@export var speed : int = 200
-@export var animal_picture: Texture	
-
-
-@onready var sprite = $Sprite2D
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var body: RigidBody2D = $RigidBody2D
 
 func _ready() -> void:
 	sprite.material = sprite.material.duplicate()
+	
+	var random_dir = Vector2(randf_range(-1, 1), randf_range(-1, 1)).normalized()
+	body.linear_velocity = random_dir * speed
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if dragging:
-		position = get_global_mouse_position() + mouse_offset
+		
+		body.linear_velocity = Vector2.ZERO
+		body.global_position = get_global_mouse_position() + mouse_offset
 	else:
-		position = position+ Vector2.UP
-	
-	
+		if body.linear_velocity.length() < 10.0:
+			body.linear_velocity = Vector2(randf_range(-1, 1), randf_range(-1, 1)).normalized() * speed
+		else:
+			body.linear_velocity = body.linear_velocity.normalized() * speed
 
-	
-
-
+	# Sprite folgt dem RigidBody2D (falls Sprite2D nicht schon Kind vom RigidBody2D ist)
+	sprite.global_position = body.global_position
 
 func _on_rigid_body_2d_mouse_shape_entered(_shape_idx: int) -> void:
 	mouse_inside = true
-	
 	print("inside")
-
 
 func _on_rigid_body_2d_mouse_shape_exited(_shape_idx: int) -> void:
 	mouse_inside = false
 	print("outside")
 
-
 func _on_rigid_body_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed and mouse_inside:
-			mouse_offset = position - get_global_mouse_position()
+			mouse_offset = body.global_position - get_global_mouse_position()
 			dragging = true
 		else:
 			dragging = false
-			
 
-
-
-func deform():
-
+func deform() -> void:
 	var duration = randf_range(0.5, 1.2)
 	var tween = get_tree().create_tween().bind_node(self).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT).set_loops()
-	tween.tween_property(sprite.material, "shader_parameter/deformation", Vector2(0.2, 0), duration);
-	tween.tween_property(sprite.material, "shader_parameter/deformation", Vector2.ZERO, 0.2).set_trans(Tween.TRANS_SINE) 
-	tween.tween_property(sprite.material, "shader_parameter/deformation", Vector2(0, 0.2), duration); 
-	tween.tween_property(sprite.material, "shader_parameter/deformation", Vector2.ZERO, 0.2).set_trans(Tween.TRANS_SINE) 
+	tween.tween_property(sprite.material, "shader_parameter/deformation", Vector2(0.2, 0), duration)
+	tween.tween_property(sprite.material, "shader_parameter/deformation", Vector2.ZERO, 0.2).set_trans(Tween.TRANS_SINE)
+	tween.tween_property(sprite.material, "shader_parameter/deformation", Vector2(0, 0.2), duration)
+	tween.tween_property(sprite.material, "shader_parameter/deformation", Vector2.ZERO, 0.2).set_trans(Tween.TRANS_SINE)

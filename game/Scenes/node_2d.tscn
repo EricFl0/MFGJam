@@ -15,9 +15,6 @@
 gradient = SubResource("Gradient_fq7p6")
 fill_from = Vector2(1, 0)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qabgp"]
-size = Vector2(1154, 23.5)
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_v7gqg"]
 shader = ExtResource("3_v7gqg")
 shader_parameter/deformation = Vector2(0, 0)
@@ -27,7 +24,10 @@ shader_parameter/knockbackFactor = 0.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hvaui"]
 size = Vector2(217, 135)
 
-[node name="Arena" type="Node2D" unique_id=1820623458]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qabgp"]
+size = Vector2(1154, 23.5)
+
+[node name="Arena" type="StaticBody2D" unique_id=1967727552]
 
 [node name="Control" parent="." unique_id=304929429 instance=ExtResource("1_6whob")]
 offset_left = 361.0
@@ -44,10 +44,6 @@ texture = SubResource("GradientTexture2D_1247e")
 
 [node name="Area2D" type="Area2D" parent="Node2D" unique_id=1940112581]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Area2D" unique_id=647174440]
-position = Vector2(576, 12.75)
-shape = SubResource("RectangleShape2D_qabgp")
-
 [node name="Node2D2" type="Node2D" parent="." unique_id=383409143]
 position = Vector2(-1, 624)
 
@@ -57,10 +53,6 @@ scale = Vector2(18.062502, 0.375)
 texture = SubResource("GradientTexture2D_1247e")
 
 [node name="Area2D" type="Area2D" parent="Node2D2" unique_id=1511549602]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D2/Area2D" unique_id=2004882032]
-position = Vector2(576, 12.75)
-shape = SubResource("RectangleShape2D_qabgp")
 
 [node name="Node2D3" type="Node2D" parent="." unique_id=511986947]
 position = Vector2(22, 1)
@@ -73,10 +65,6 @@ texture = SubResource("GradientTexture2D_1247e")
 
 [node name="Area2D" type="Area2D" parent="Node2D3" unique_id=1377553020]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D3/Area2D" unique_id=960844306]
-position = Vector2(576, 12.75)
-shape = SubResource("RectangleShape2D_qabgp")
-
 [node name="Node2D4" type="Node2D" parent="." unique_id=1772849396]
 position = Vector2(1156, 3)
 rotation = 1.5707964
@@ -87,10 +75,6 @@ scale = Vector2(18.062502, 0.375)
 texture = SubResource("GradientTexture2D_1247e")
 
 [node name="Area2D" type="Area2D" parent="Node2D4" unique_id=1324108085]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D4/Area2D" unique_id=1413881385]
-position = Vector2(576, 12.75)
-shape = SubResource("RectangleShape2D_qabgp")
 
 [node name="Dog" type="Node2D" parent="." unique_id=2138774340]
 position = Vector2(361, 237)
@@ -122,6 +106,24 @@ shape = SubResource("RectangleShape2D_hvaui")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=538035655]
 stream = ExtResource("8_v7gqg")
 autoplay = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=647174440]
+position = Vector2(576, 12.75)
+shape = SubResource("RectangleShape2D_qabgp")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=2004882032]
+position = Vector2(575, 636.75)
+shape = SubResource("RectangleShape2D_qabgp")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=960844306]
+position = Vector2(9.249975, 577)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_qabgp")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="." unique_id=1413881385]
+position = Vector2(1143.25, 579)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_qabgp")
 
 [connection signal="input_event" from="Dog/RigidBody2D" to="Dog" method="_on_rigid_body_2d_input_event"]
 [connection signal="mouse_shape_entered" from="Dog/RigidBody2D" to="Dog" method="_on_rigid_body_2d_mouse_shape_entered"]
