@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://b6uv8r3ysb7f5" path="res://Scenes/mousehandler.tscn" id="5_u7krg"]
 [ext_resource type="PackedScene" uid="uid://b0msob18dl8uc" path="res://Scenes/sammelpunkt.tscn" id="6_tx0tn"]
 [ext_resource type="PackedScene" uid="uid://dw75727kylrs" path="res://Scenes/game_logic.tscn" id="7_wjtap"]
+[ext_resource type="PackedScene" uid="uid://bnrjbadwfd1ms" path="res://Scenes/game_over.tscn" id="8_chwn1"]
 [ext_resource type="AudioStream" uid="uid://dalia6lxvunbi" path="res://assets/Project_2.mp3" id="8_v7gqg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qabgp"]
@@ -18,6 +19,8 @@ gradient = SubResource("Gradient_fq7p6")
 fill_from = Vector2(1, 0)
 
 [node name="Arena" type="StaticBody2D" unique_id=1967727552]
+
+[node name="Game Over" parent="." unique_id=164553433 instance=ExtResource("8_chwn1")]
 
 [node name="GameLogic" parent="." unique_id=650271833 instance=ExtResource("7_wjtap")]
 
