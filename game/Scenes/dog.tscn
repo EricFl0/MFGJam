@@ -1,31 +1,43 @@
 [gd_scene format=3 uid="uid://ejcqmp7ruw2j"]
 
 [ext_resource type="Script" uid="uid://h1jhhifd7w6b" path="res://Scripts/dog.gd" id="1_uny1q"]
-[ext_resource type="Texture2D" uid="uid://btjbwmdyec2cb" path="res://assets/listentohimdogh.jpg" id="2_y1yv2"]
+[ext_resource type="Shader" uid="uid://cfvqpfnr3lqef" path="res://Shader/dog.gdshader" id="2_bno1h"]
+[ext_resource type="Texture2D" uid="uid://dab1ibemftl6g" path="res://assets/dog.png" id="3_y1yv2"]
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_y1xlw"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1247e"]
+shader = ExtResource("2_bno1h")
+shader_parameter/deformation = Vector2(0, 0)
+shader_parameter/sideWaysDeformationFactor = 0.0
+shader_parameter/knockbackFactor = 0.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2gra4"]
 friction = 0.0
 bounce = 1.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qabgp"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hvaui"]
 size = Vector2(217, 135)
 
-[node name="Dog" type="RigidBody2D" unique_id=1873025977]
-position = Vector2(0, -1)
-input_pickable = true
-physics_material_override = SubResource("PhysicsMaterial_y1xlw")
-gravity_scale = 0.0
+[node name="Dog" type="Node2D" unique_id=2138774340]
 script = ExtResource("1_uny1q")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1629116758]
-position = Vector2(0.5, -0.5)
-shape = SubResource("RectangleShape2D_qabgp")
-
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=29102862]
+material = SubResource("ShaderMaterial_1247e")
 rotation = -0.008327235
-scale = Vector2(0.20627376, 0.2017804)
-texture = ExtResource("2_y1yv2")
+scale = Vector2(0.20627376, 0.20178041)
+texture = ExtResource("3_y1yv2")
 
-[connection signal="input_event" from="." to="." method="_on_input_event"]
-[connection signal="mouse_shape_entered" from="." to="." method="_on_mouse_shape_entered"]
-[connection signal="mouse_shape_exited" from="." to="." method="_on_mouse_shape_exited"]
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1873025977]
+position = Vector2(0, -1)
+input_pickable = true
+physics_material_override = SubResource("PhysicsMaterial_2gra4")
+gravity_scale = 0.0
+lock_rotation = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1629116758]
+position = Vector2(0.5, -0.5)
+scale = Vector2(0.45, 0.45)
+shape = SubResource("RectangleShape2D_hvaui")
+
+[connection signal="input_event" from="RigidBody2D" to="." method="_on_rigid_body_2d_input_event"]
+[connection signal="mouse_shape_entered" from="RigidBody2D" to="." method="_on_rigid_body_2d_mouse_shape_entered"]
+[connection signal="mouse_shape_exited" from="RigidBody2D" to="." method="_on_rigid_body_2d_mouse_shape_exited"]

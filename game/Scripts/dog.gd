@@ -1,37 +1,55 @@
-extends RigidBody2D
+extends Node2D
 
 var dragging := false
 var mouse_offset := Vector2.ZERO
 var mouse_inside := false
 
-@export var speed: float = 200.0
-@export var animal_picture: Sprite2D
+@export var speed: int = 200
+@export var animal_picture: Texture
+
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var body: RigidBody2D = $RigidBody2D
 
 func _ready() -> void:
-	# Startet mit Bewegung nach oben; ab hier übernimmt die Physik das Abprallen
-	linear_velocity = Vector2.UP * speed
+	sprite.material = sprite.material.duplicate()
+	
+	var random_dir = Vector2(randf_range(-1, 1), randf_range(-1, 1)).normalized()
+	body.linear_velocity = random_dir * speed
 
 func _physics_process(_delta: float) -> void:
 	if dragging:
-		collision_layer = 1
-		collision_mask = 1
-		var ziel = get_global_mouse_position() + mouse_offset
-		linear_velocity = (ziel - global_position) * 20.0
+		
+		body.linear_velocity = Vector2.ZERO
+		body.global_position = get_global_mouse_position() + mouse_offset
 	else:
-		collision_layer = 2
-		collision_mask = 2
+		if body.linear_velocity.length() < 10.0:
+			body.linear_velocity = Vector2(randf_range(-1, 1), randf_range(-1, 1)).normalized() * speed
+		else:
+			body.linear_velocity = body.linear_velocity.normalized() * speed
 
-func _on_mouse_shape_entered(_shape_idx: int) -> void:
+	# Sprite folgt dem RigidBody2D (falls Sprite2D nicht schon Kind vom RigidBody2D ist)
+	sprite.global_position = body.global_position
+
+func _on_rigid_body_2d_mouse_shape_entered(_shape_idx: int) -> void:
 	mouse_inside = true
+	print("inside")
 
-func _on_mouse_shape_exited(_shape_idx: int) -> void:
+func _on_rigid_body_2d_mouse_shape_exited(_shape_idx: int) -> void:
 	mouse_inside = false
+	print("outside")
 
-func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+func _on_rigid_body_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed and mouse_inside:
-			mouse_offset = global_position - get_global_mouse_position()
+			mouse_offset = body.global_position - get_global_mouse_position()
 			dragging = true
-		elif not event.pressed:
+		else:
 			dragging = false
-			linear_velocity = Vector2.UP * speed
+
+func deform() -> void:
+	var duration = randf_range(0.5, 1.2)
+	var tween = get_tree().create_tween().bind_node(self).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT).set_loops()
+	tween.tween_property(sprite.material, "shader_parameter/deformation", Vector2(0.2, 0), duration)
+	tween.tween_property(sprite.material, "shader_parameter/deformation", Vector2.ZERO, 0.2).set_trans(Tween.TRANS_SINE)
+	tween.tween_property(sprite.material, "shader_parameter/deformation", Vector2(0, 0.2), duration)
+	tween.tween_property(sprite.material, "shader_parameter/deformation", Vector2.ZERO, 0.2).set_trans(Tween.TRANS_SINE)

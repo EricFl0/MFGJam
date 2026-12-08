@@ -3,7 +3,7 @@ extends Node
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
+	pass
 	
 
 
@@ -14,4 +14,4 @@ func _process(delta: float) -> void:
 
 func _on_timer_timeout() -> void:
 	#every minute / % seconds there should be an upgrade that changes the speed or timer
-	
+	pass
