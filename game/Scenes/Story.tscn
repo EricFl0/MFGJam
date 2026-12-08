@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dih8g1vrdft6i"]
+
+[ext_resource type="Texture2D" uid="uid://c7ypb4m31ia5p" path="res://assets/StoryP1.png" id="1_ncg45"]
+[ext_resource type="Texture2D" uid="uid://b152fwsq3nnve" path="res://assets/StoryP2.png" id="2_l07yc"]
+[ext_resource type="Texture2D" uid="uid://ctibdfqh3n10x" path="res://assets/StoryP3.png" id="3_fipxo"]
+[ext_resource type="Texture2D" uid="uid://bnh0w676uog8l" path="res://assets/StoryP4.png" id="4_gxtd7"]
+
+[node name="Story" type="Node2D" unique_id=1263412642]
+
+[node name="StoryP1" type="Sprite2D" parent="." unique_id=590451120]
+position = Vector2(269.74997, 162.75002)
+scale = Vector2(0.8480315, 0.5046948)
+texture = ExtResource("1_ncg45")
+
+[node name="StoryP2" type="Sprite2D" parent="." unique_id=1294128437]
+position = Vector2(844.875, 165.25)
+scale = Vector2(1.2479465, 1.0904605)
+texture = ExtResource("2_l07yc")
+
+[node name="StoryP3" type="Sprite2D" parent="." unique_id=1035196077]
+position = Vector2(266.25, 485.5)
+scale = Vector2(1.1036961, 1.0559211)
+texture = ExtResource("3_fipxo")
+
+[node name="StoryP4" type="Sprite2D" parent="." unique_id=922407412]
+position = Vector2(844.875, 470.00003)
+scale = Vector2(0.9687498, 0.72916675)
+texture = ExtResource("4_gxtd7")
+
+[node name="Button" type="Button" parent="." unique_id=116302078]
+offset_left = 539.0
+offset_top = 612.0
+offset_right = 1148.0
+offset_bottom = 643.0
+text = "Go Back to Title"

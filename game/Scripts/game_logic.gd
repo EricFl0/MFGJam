@@ -21,7 +21,7 @@ func _process(_delta: float) -> void:
 func _on_timer_timeout() -> void: 
 	
 	print("wait for signal to continue, upgrade time")
-	get_tree().paused = true
+	#get_tree().paused = true
 	#$Timer.start(Global.roundTime)
 	Engine.time_scale += 0.05
 	$"../AudioStreamPlayer".pitch_scale += 0.05
