@@ -20,6 +20,8 @@ fill_from = Vector2(1, 0)
 
 [node name="Arena" type="StaticBody2D" unique_id=1967727552]
 
+[node name="Game Over" parent="." unique_id=164553433 instance=ExtResource("8_chwn1")]
+
 [node name="GameLogic" parent="." unique_id=650271833 instance=ExtResource("7_wjtap")]
 
 [node name="Control" parent="." unique_id=304929429 instance=ExtResource("1_6whob")]
