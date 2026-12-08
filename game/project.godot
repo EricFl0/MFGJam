@@ -15,6 +15,10 @@ run/main_scene="uid://cee37f34p1187"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Global="*uid://re8fkck66bjq"
+
 [display]
 
 window/stretch/mode="canvas_items"

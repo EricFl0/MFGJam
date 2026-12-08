@@ -34,6 +34,7 @@ offset_bottom = 237.0
 [node name="Mousehandler" parent="." unique_id=112744079 instance=ExtResource("5_u7krg")]
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=538035655]
+process_mode = 3
 stream = ExtResource("8_v7gqg")
 autoplay = true
 

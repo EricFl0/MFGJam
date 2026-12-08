@@ -91,11 +91,11 @@ func _on_timer_timeout() -> void:
 	explosionGIF.visible = true
 	sprite.visible = false
 	explosionGIF.play()
-	
+	Global.lives = Global.lives - 1
 
 
 func _on_explosion_gif_animation_finished() -> void:
-	print("got signal")
+	print("-1 life")
 	queue_free()
 	
 func get_timer() -> Timer:
