@@ -18,10 +18,13 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	if dragging:
-		
+		$RigidBody2D.collision_layer = 2
+		$RigidBody2D.collision_mask = 2
 		body.linear_velocity = Vector2.ZERO
 		body.global_position = get_global_mouse_position() + mouse_offset
 	else:
+		$RigidBody2D.collision_layer = 1
+		$RigidBody2D.collision_mask = 1
 		if body.linear_velocity.length() < 10.0:
 			body.linear_velocity = Vector2(randf_range(-1, 1), randf_range(-1, 1)).normalized() * speed
 		else:
@@ -32,11 +35,11 @@ func _physics_process(_delta: float) -> void:
 
 func _on_rigid_body_2d_mouse_shape_entered(_shape_idx: int) -> void:
 	mouse_inside = true
-	print("inside")
+	#print("inside")
 
 func _on_rigid_body_2d_mouse_shape_exited(_shape_idx: int) -> void:
 	mouse_inside = false
-	print("outside")
+	#print("outside")
 
 func _on_rigid_body_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:

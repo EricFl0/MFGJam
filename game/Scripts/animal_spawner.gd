@@ -15,7 +15,7 @@ func _process(_delta: float) -> void:
 
 
 func _on_timer_timeout() -> void:
-	print("times up")
+	#print("times up")
 	
 	#var new_animal = animal_scene.instantiate()
 	#new_animal.position = Vector2(randf_range(200, 700), 500)

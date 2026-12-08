@@ -9,26 +9,58 @@
 friction = 0.0
 bounce = 1.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_q05ry"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xc5rt"]
+size = Vector2(36.097565, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_er2go"]
+size = Vector2(8, 35.902443)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ggold"]
+size = Vector2(8, 35.80488)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o3ndp"]
+size = Vector2(36.097565, 8)
 
 [node name="Sammelpunkt" type="Area2D" unique_id=1271083908]
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("1_oxrk4")
 
 [node name="Sammelarea" type="CollisionShape2D" parent="." unique_id=1239556389]
 light_mask = 2
 visibility_layer = 2
+scale = Vector2(20, 20)
 shape = SubResource("RectangleShape2D_pjbv1")
 
 [node name="GehegeBild" type="Sprite2D" parent="." unique_id=1836459419]
 texture = ExtResource("2_y1xlw")
 
 [node name="Abbouncer" type="StaticBody2D" parent="." unique_id=490047282]
-collision_layer = 2
-collision_mask = 2
+scale = Vector2(20.5, 20.5)
 physics_material_override = SubResource("PhysicsMaterial_pjbv1")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Abbouncer" unique_id=117717561]
-shape = SubResource("RectangleShape2D_q05ry")
-debug_color = Color(0.95967764, 0, 0.5229837, 0.41960785)
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Abbouncer" unique_id=71520292]
+position = Vector2(0.04878123, -13.999998)
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_xc5rt")
+debug_color = Color(0.97808737, 0, 0.40272844, 0.41960785)
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Abbouncer" unique_id=2024483833]
+position = Vector2(-13.999998, 0.048781604)
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_er2go")
+debug_color = Color(0.9764706, 0, 0.40392157, 0.41960785)
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Abbouncer" unique_id=826269594]
+position = Vector2(13.999998, -1.1164967e-06)
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_ggold")
+debug_color = Color(0.9764706, 0, 0.40392157, 0.41960785)
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Abbouncer" unique_id=1857336081]
+position = Vector2(1.1164967e-06, 13.999998)
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_o3ndp")
+debug_color = Color(0.9764706, 0, 0.40392157, 0.41960785)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

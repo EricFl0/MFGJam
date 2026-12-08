@@ -1,31 +1,20 @@
 [gd_scene format=3 uid="uid://cee37f34p1187"]
 
 [ext_resource type="PackedScene" uid="uid://ch4g8bdhbv26c" path="res://Scenes/stopwatchLabel.tscn" id="1_6whob"]
-[ext_resource type="Script" uid="uid://h1jhhifd7w6b" path="res://Scripts/dog.gd" id="2_wjtap"]
 [ext_resource type="PackedScene" uid="uid://camv6vbbu53xb" path="res://Scenes/stopwatch.tscn" id="3_tx0tn"]
-[ext_resource type="Shader" uid="uid://cfvqpfnr3lqef" path="res://Shader/dog.gdshader" id="3_v7gqg"]
-[ext_resource type="Texture2D" uid="uid://dab1ibemftl6g" path="res://assets/dog.png" id="4_chwn1"]
 [ext_resource type="PackedScene" uid="uid://cf7irx0lg8hd7" path="res://Scenes/animal_spawner.tscn" id="4_wjtap"]
 [ext_resource type="PackedScene" uid="uid://b6uv8r3ysb7f5" path="res://Scenes/mousehandler.tscn" id="5_u7krg"]
+[ext_resource type="PackedScene" uid="uid://b0msob18dl8uc" path="res://Scenes/sammelpunkt.tscn" id="6_tx0tn"]
 [ext_resource type="AudioStream" uid="uid://dalia6lxvunbi" path="res://assets/Project_2.mp3" id="8_v7gqg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qabgp"]
+size = Vector2(1154, 23.5)
 
 [sub_resource type="Gradient" id="Gradient_fq7p6"]
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_1247e"]
 gradient = SubResource("Gradient_fq7p6")
 fill_from = Vector2(1, 0)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_v7gqg"]
-shader = ExtResource("3_v7gqg")
-shader_parameter/deformation = Vector2(0, 0)
-shader_parameter/sideWaysDeformationFactor = 0.0
-shader_parameter/knockbackFactor = 0.0
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hvaui"]
-size = Vector2(217, 135)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qabgp"]
-size = Vector2(1154, 23.5)
 
 [node name="Arena" type="StaticBody2D" unique_id=1967727552]
 
@@ -35,96 +24,56 @@ offset_top = 237.0
 offset_right = 361.0
 offset_bottom = 237.0
 
-[node name="Node2D" type="Node2D" parent="." unique_id=52047479]
-
-[node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=1154141336]
-position = Vector2(578.00006, 12.999999)
-scale = Vector2(18.062502, 0.375)
-texture = SubResource("GradientTexture2D_1247e")
-
-[node name="Area2D" type="Area2D" parent="Node2D" unique_id=1940112581]
-
-[node name="Node2D2" type="Node2D" parent="." unique_id=383409143]
-position = Vector2(-1, 624)
-
-[node name="Sprite2D" type="Sprite2D" parent="Node2D2" unique_id=416045231]
-position = Vector2(578.00006, 12.999999)
-scale = Vector2(18.062502, 0.375)
-texture = SubResource("GradientTexture2D_1247e")
-
-[node name="Area2D" type="Area2D" parent="Node2D2" unique_id=1511549602]
-
-[node name="Node2D3" type="Node2D" parent="." unique_id=511986947]
-position = Vector2(22, 1)
-rotation = 1.5707964
-
-[node name="Sprite2D" type="Sprite2D" parent="Node2D3" unique_id=257515746]
-position = Vector2(578.00006, 12.999999)
-scale = Vector2(18.062502, 0.375)
-texture = SubResource("GradientTexture2D_1247e")
-
-[node name="Area2D" type="Area2D" parent="Node2D3" unique_id=1377553020]
-
-[node name="Node2D4" type="Node2D" parent="." unique_id=1772849396]
-position = Vector2(1156, 3)
-rotation = 1.5707964
-
-[node name="Sprite2D" type="Sprite2D" parent="Node2D4" unique_id=84111177]
-position = Vector2(578.00006, 12.999999)
-scale = Vector2(18.062502, 0.375)
-texture = SubResource("GradientTexture2D_1247e")
-
-[node name="Area2D" type="Area2D" parent="Node2D4" unique_id=1324108085]
-
-[node name="Dog" type="Node2D" parent="." unique_id=2138774340]
-position = Vector2(361, 237)
-script = ExtResource("2_wjtap")
-
-[node name="Sprite2D" type="Sprite2D" parent="Dog" unique_id=29102862]
-material = SubResource("ShaderMaterial_v7gqg")
-rotation = -0.008327235
-scale = Vector2(0.20627376, 0.20178041)
-texture = ExtResource("4_chwn1")
-
-[node name="RigidBody2D" type="RigidBody2D" parent="Dog" unique_id=1873025977]
-position = Vector2(0, -1)
-input_pickable = true
-gravity_scale = 0.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Dog/RigidBody2D" unique_id=1629116758]
-position = Vector2(0.5, -0.5)
-shape = SubResource("RectangleShape2D_hvaui")
-
 [node name="Stopwatch" parent="." unique_id=1158866461 instance=ExtResource("3_tx0tn")]
 
 [node name="AnimalSpawner" parent="." unique_id=124832496 instance=ExtResource("4_wjtap")]
 
 [node name="Mousehandler" parent="." unique_id=112744079 instance=ExtResource("5_u7krg")]
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1082793906]
-
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=538035655]
 stream = ExtResource("8_v7gqg")
 autoplay = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=647174440]
+[node name="Borders" type="StaticBody2D" parent="." unique_id=1558691549]
+
+[node name="TopBorder" type="CollisionShape2D" parent="Borders" unique_id=647174440]
 position = Vector2(576, 12.75)
 shape = SubResource("RectangleShape2D_qabgp")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=2004882032]
+[node name="Sprite2D" type="Sprite2D" parent="Borders/TopBorder" unique_id=1154141336]
+position = Vector2(2.000061, 0.24999905)
+scale = Vector2(18.062502, 0.375)
+texture = SubResource("GradientTexture2D_1247e")
+
+[node name="BottomBorder" type="CollisionShape2D" parent="Borders" unique_id=2004882032]
 position = Vector2(575, 636.75)
 shape = SubResource("RectangleShape2D_qabgp")
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=960844306]
+[node name="Sprite2D" type="Sprite2D" parent="Borders/BottomBorder" unique_id=416045231]
+position = Vector2(2.000061, 0.25)
+scale = Vector2(18.062502, 0.375)
+texture = SubResource("GradientTexture2D_1247e")
+
+[node name="LeftBorder" type="CollisionShape2D" parent="Borders" unique_id=960844306]
 position = Vector2(9.249975, 577)
 rotation = 1.5707964
 shape = SubResource("RectangleShape2D_qabgp")
 
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="." unique_id=1413881385]
+[node name="Sprite2D" type="Sprite2D" parent="Borders/LeftBorder" unique_id=257515746]
+position = Vector2(-252.2742, 0.24999714)
+scale = Vector2(10.116431, 0.375)
+texture = SubResource("GradientTexture2D_1247e")
+
+[node name="RightBorder" type="CollisionShape2D" parent="Borders" unique_id=1413881385]
 position = Vector2(1143.25, 579)
 rotation = 1.5707964
 shape = SubResource("RectangleShape2D_qabgp")
 
-[connection signal="input_event" from="Dog/RigidBody2D" to="Dog" method="_on_rigid_body_2d_input_event"]
-[connection signal="mouse_shape_entered" from="Dog/RigidBody2D" to="Dog" method="_on_rigid_body_2d_mouse_shape_entered"]
-[connection signal="mouse_shape_exited" from="Dog/RigidBody2D" to="Dog" method="_on_rigid_body_2d_mouse_shape_exited"]
+[node name="Sprite2D" type="Sprite2D" parent="Borders/RightBorder" unique_id=84111177]
+position = Vector2(-253.37659, 0.25)
+scale = Vector2(10.081982, 0.375)
+texture = SubResource("GradientTexture2D_1247e")
+
+[node name="Sammelpunkt" parent="." unique_id=1271083908 instance=ExtResource("6_tx0tn")]
+position = Vector2(959, 204)
+scale = Vector2(0.3, 0.3)

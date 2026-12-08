@@ -1,48 +1,45 @@
 extends Area2D
 
-@export var breite: float = 500.0
-@export var hoehe: float = 500.0
+@onready var dog_scene: PackedScene = preload("res://Scenes/dog.tscn")
 
-var tex_size := Vector2.ZERO
 var own_position := Vector2.ZERO
-var offset := 0.0
-
+var new_dog_count := 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var shape = $Sammelarea.shape as RectangleShape2D
-	if shape:
-		shape = shape.duplicate()
-		shape.size = Vector2(breite, hoehe)
-		$Sammelarea.shape = shape
-		tex_size = $GehegeBild.texture.get_size()
-		$GehegeBild.scale = Vector2(breite / tex_size.x, hoehe / tex_size.y)
-	
-	var shape2 = $Abbouncer/CollisionShape2D.shape as RectangleShape2D
-	if shape2:
-		shape2 = shape2.duplicate()
-		shape2.size = Vector2(breite + 20.0, hoehe + 20.0)
-		$Abbouncer/CollisionShape2D.shape = shape2
-	
-	
 	own_position = position
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 
 func _on_body_entered(body: Node2D) -> void:
+	if body.get_parent().name == "Dog":
+		spawn_dog_without_mouse()
+		
 	if body is RigidBody2D:
 		print("Body entered: ", body.name)
+		print("Animal Name:", body.get_parent().name)
 		# Physik & Bewegung des RigidBody2D sauber stoppen
-		body.set_deferred("freeze", true)
-		body.set_deferred("linear_velocity", Vector2.ZERO)
-		body.set_deferred("global_position", global_position + Vector2(0, offset))
+		body.get_parent().queue_free()
+
+func spawn_dog_without_mouse() -> void:
+	if new_dog_count <= 10:
+		new_dog_count += 1
+		var new_dog = dog_scene.instantiate()
+
+		new_dog.position = Vector2.ZERO 
+		new_dog.speed = 20
 		
-		# Eingaben und weitere Kollisionen deaktivieren
-		body.set_physics_process(false)
-		body.set_deferred("input_pickable", false)
-		body.set_deferred("collision_layer", 0)
-		body.set_deferred("collision_mask", 0)
+		var rigid_body = new_dog.get_node_or_null("RigidBody2D")
+		if rigid_body:
+			rigid_body.input_pickable = false
 		
-		offset += 10
+		var collision_shape = new_dog.get_node_or_null("RigidBody2D/CollisionShape2D")
+		if collision_shape:
+			collision_shape.shape = collision_shape.shape.duplicate()
+			collision_shape.shape.size *= 0.3
+
+		add_child.call_deferred(new_dog)
+	else:
+		print("Max dog count reached. Cannot spawn more dogs.")
