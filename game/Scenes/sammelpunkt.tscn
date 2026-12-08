@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://b0msob18dl8uc"]
+
+[ext_resource type="Script" uid="uid://c7jio7yvcnnsa" path="res://sammelpunkt.gd" id="1_oxrk4"]
+[ext_resource type="Texture2D" uid="uid://dcb5yv60rmbt7" path="res://assets/dog_house.png" id="2_y1xlw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pjbv1"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_pjbv1"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q05ry"]
+
+[node name="Sammelpunkt" type="Area2D" unique_id=1271083908]
+script = ExtResource("1_oxrk4")
+
+[node name="Sammelarea" type="CollisionShape2D" parent="." unique_id=1239556389]
+light_mask = 2
+visibility_layer = 2
+shape = SubResource("RectangleShape2D_pjbv1")
+
+[node name="GehegeBild" type="Sprite2D" parent="." unique_id=1836459419]
+texture = ExtResource("2_y1xlw")
+
+[node name="Abbouncer" type="StaticBody2D" parent="." unique_id=490047282]
+collision_layer = 2
+collision_mask = 2
+physics_material_override = SubResource("PhysicsMaterial_pjbv1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Abbouncer" unique_id=117717561]
+shape = SubResource("RectangleShape2D_q05ry")
+debug_color = Color(0.95967764, 0, 0.5229837, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
