@@ -19,6 +19,8 @@ fill_from = Vector2(1, 0)
 
 [node name="Arena" type="StaticBody2D" unique_id=1967727552]
 
+[node name="GameLogic" parent="." unique_id=650271833 instance=ExtResource("7_wjtap")]
+
 [node name="Control" parent="." unique_id=304929429 instance=ExtResource("1_6whob")]
 offset_left = 361.0
 offset_top = 237.0
@@ -78,5 +80,3 @@ texture = SubResource("GradientTexture2D_1247e")
 [node name="Sammelpunkt" parent="." unique_id=1271083908 instance=ExtResource("6_tx0tn")]
 position = Vector2(959, 204)
 scale = Vector2(0.3, 0.3)
-
-[node name="GameLogic" parent="." unique_id=650271833 instance=ExtResource("7_wjtap")]

@@ -97,3 +97,6 @@ func _on_timer_timeout() -> void:
 func _on_explosion_gif_animation_finished() -> void:
 	print("got signal")
 	queue_free()
+	
+func get_timer() -> Timer:
+	return timer #god i wish this worked
