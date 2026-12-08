@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cee37f34p1187"]
 
 [ext_resource type="PackedScene" uid="uid://ch4g8bdhbv26c" path="res://Scenes/stopwatchLabel.tscn" id="1_6whob"]
+[ext_resource type="PackedScene" uid="uid://bnrjbadwfd1ms" path="res://Scenes/game_over.tscn" id="1_chwn1"]
 [ext_resource type="PackedScene" uid="uid://camv6vbbu53xb" path="res://Scenes/stopwatch.tscn" id="3_tx0tn"]
 [ext_resource type="PackedScene" uid="uid://cf7irx0lg8hd7" path="res://Scenes/animal_spawner.tscn" id="4_wjtap"]
 [ext_resource type="PackedScene" uid="uid://b6uv8r3ysb7f5" path="res://Scenes/mousehandler.tscn" id="5_u7krg"]
@@ -20,7 +21,7 @@ fill_from = Vector2(1, 0)
 
 [node name="Arena" type="StaticBody2D" unique_id=1967727552]
 
-[node name="Game Over" parent="." unique_id=164553433 instance=ExtResource("8_chwn1")]
+[node name="Game Over" parent="." unique_id=164553433 instance=ExtResource("1_chwn1")]
 
 [node name="GameLogic" parent="." unique_id=650271833 instance=ExtResource("7_wjtap")]
 

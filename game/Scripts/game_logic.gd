@@ -11,6 +11,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if Global.lives < 1:
 		print("Game over!!")
+		$"../Game Over".visible = true
 		print(Global.score)
 		if $"../AudioStreamPlayer".pitch_scale > 0.01:
 			$"../AudioStreamPlayer".pitch_scale -= 0.01
