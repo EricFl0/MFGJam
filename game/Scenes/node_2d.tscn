@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://b6uv8r3ysb7f5" path="res://Scenes/mousehandler.tscn" id="5_u7krg"]
 [ext_resource type="PackedScene" uid="uid://b0msob18dl8uc" path="res://Scenes/sammelpunkt.tscn" id="6_tx0tn"]
 [ext_resource type="PackedScene" uid="uid://dw75727kylrs" path="res://Scenes/game_logic.tscn" id="7_wjtap"]
-[ext_resource type="PackedScene" uid="uid://bnrjbadwfd1ms" path="res://Scenes/game_over.tscn" id="8_chwn1"]
+[ext_resource type="Script" uid="uid://lm7xwq8f2ppm" path="res://Scripts/score_counter.gd" id="8_chwn1"]
 [ext_resource type="AudioStream" uid="uid://dalia6lxvunbi" path="res://assets/Project_2.mp3" id="8_v7gqg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qabgp"]
@@ -25,10 +25,10 @@ fill_from = Vector2(1, 0)
 [node name="GameLogic" parent="." unique_id=650271833 instance=ExtResource("7_wjtap")]
 
 [node name="Control" parent="." unique_id=304929429 instance=ExtResource("1_6whob")]
-offset_left = 361.0
-offset_top = 237.0
-offset_right = 361.0
-offset_bottom = 237.0
+offset_left = 39.0
+offset_top = 37.0
+offset_right = 114.0
+offset_bottom = 79.0
 
 [node name="Stopwatch" parent="." unique_id=1158866461 instance=ExtResource("3_tx0tn")]
 
@@ -84,3 +84,10 @@ texture = SubResource("GradientTexture2D_1247e")
 [node name="Sammelpunkt" parent="." unique_id=1271083908 instance=ExtResource("6_tx0tn")]
 position = Vector2(959, 204)
 scale = Vector2(0.3, 0.3)
+
+[node name="ScoreCounter" type="Label" parent="." unique_id=497070912]
+offset_left = 1025.0
+offset_top = 36.0
+offset_right = 1065.0
+offset_bottom = 59.0
+script = ExtResource("8_chwn1")
