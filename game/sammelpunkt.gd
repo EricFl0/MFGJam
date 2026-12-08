@@ -24,6 +24,9 @@ func _on_body_entered(body: Node2D) -> void:
 		body.get_parent().queue_free()
 
 func spawn_dog_without_mouse() -> void:
+	
+	Global.score += 1
+	
 	if new_dog_count <= 10:
 		new_dog_count += 1
 		var new_dog = dog_scene.instantiate()
