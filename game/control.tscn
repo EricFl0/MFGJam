@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://bauisfh1cc0r5"]
+
+[ext_resource type="Texture2D" uid="uid://dx7bkckgw2vqb" path="res://assets/polaroid.png" id="1_0fbet"]
+
+[sub_resource type="Theme" id="Theme_qabgp"]
+
+[node name="Control" type="Control" unique_id=113091334]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Container" type="Container" parent="." unique_id=1923808250]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 252.0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1004556245]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -151.0
+offset_top = -168.0
+offset_right = 151.0
+offset_bottom = 168.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_0fbet")
+region_rect = Rect2(66.458145, 12.992744, 164.82645, 166.37326)
+patch_margin_left = 15
+patch_margin_top = 16
+patch_margin_right = 15
+patch_margin_bottom = 17
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="NinePatchRect" unique_id=1489498714]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -138.0
+offset_top = -112.0
+offset_right = 138.0
+offset_bottom = 112.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_qabgp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="NinePatchRect" unique_id=5917528]
+layout_mode = 0
+offset_right = 276.0
+offset_bottom = 23.0
+
+[node name="Button" type="Button" parent="NinePatchRect" unique_id=1836224003]
+layout_mode = 0
+offset_top = 31.0
+offset_right = 276.0
+offset_bottom = 62.0
+text = "Select"

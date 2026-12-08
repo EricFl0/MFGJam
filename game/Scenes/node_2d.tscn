@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cf7irx0lg8hd7" path="res://Scenes/animal_spawner.tscn" id="4_wjtap"]
 [ext_resource type="PackedScene" uid="uid://b6uv8r3ysb7f5" path="res://Scenes/mousehandler.tscn" id="5_u7krg"]
 [ext_resource type="PackedScene" uid="uid://b0msob18dl8uc" path="res://Scenes/sammelpunkt.tscn" id="6_tx0tn"]
+[ext_resource type="PackedScene" uid="uid://dw75727kylrs" path="res://Scenes/game_logic.tscn" id="7_wjtap"]
 [ext_resource type="AudioStream" uid="uid://dalia6lxvunbi" path="res://assets/Project_2.mp3" id="8_v7gqg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qabgp"]
@@ -77,3 +78,5 @@ texture = SubResource("GradientTexture2D_1247e")
 [node name="Sammelpunkt" parent="." unique_id=1271083908 instance=ExtResource("6_tx0tn")]
 position = Vector2(959, 204)
 scale = Vector2(0.3, 0.3)
+
+[node name="GameLogic" parent="." unique_id=650271833 instance=ExtResource("7_wjtap")]
