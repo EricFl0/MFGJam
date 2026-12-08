@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://6vqvw6l0j3ns"]
+
+[ext_resource type="Script" uid="uid://cyrxce5h4klhm" path="res://Scripts/animals.gd" id="1_usf2h"]
+[ext_resource type="Shader" uid="uid://cfvqpfnr3lqef" path="res://Shader/dog.gdshader" id="2_t22eh"]
+[ext_resource type="Texture2D" uid="uid://dab1ibemftl6g" path="res://assets/dog.png" id="3_cfjxs"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1247e"]
+shader = ExtResource("2_t22eh")
+shader_parameter/deformation = Vector2(0, 0)
+shader_parameter/sideWaysDeformationFactor = 0.0
+shader_parameter/knockbackFactor = 0.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2gra4"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hvaui"]
+size = Vector2(217, 135)
+
+[node name="Animals" type="Node2D" unique_id=2138774340]
+script = ExtResource("1_usf2h")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=29102862]
+material = SubResource("ShaderMaterial_1247e")
+rotation = -0.008327235
+scale = Vector2(0.20627376, 0.20178041)
+texture = ExtResource("3_cfjxs")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1873025977]
+position = Vector2(0, -1)
+input_pickable = true
+physics_material_override = SubResource("PhysicsMaterial_2gra4")
+gravity_scale = 0.0
+lock_rotation = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1629116758]
+position = Vector2(0.5, -0.5)
+scale = Vector2(0.45, 0.45)
+shape = SubResource("RectangleShape2D_hvaui")
+
+[connection signal="input_event" from="RigidBody2D" to="." method="_on_rigid_body_2d_input_event"]
+[connection signal="mouse_shape_entered" from="RigidBody2D" to="." method="_on_rigid_body_2d_mouse_shape_entered"]
+[connection signal="mouse_shape_exited" from="RigidBody2D" to="." method="_on_rigid_body_2d_mouse_shape_exited"]
