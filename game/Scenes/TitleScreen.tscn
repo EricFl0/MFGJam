@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://b540w62bbtdi7"]
+
+[ext_resource type="Script" uid="uid://cfqn66mremgg1" path="res://Scenes/title_screen.gd" id="1_uebgo"]
+
+[node name="TitleScreen" type="Control" unique_id=124587326]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uebgo")
+
+[node name="PlayButton" type="Button" parent="." unique_id=1665376278]
+layout_mode = 0
+offset_left = 329.0
+offset_top = 194.0
+offset_right = 710.0
+offset_bottom = 429.0
+text = "Play"
+
+[node name="Label" type="Label" parent="." unique_id=2132801330]
+layout_mode = 0
+offset_left = 453.0
+offset_top = 119.0
+offset_right = 781.0
+offset_bottom = 247.0
+text = "Animal Factory"
+
+[node name="Story" type="Button" parent="." unique_id=1305874829]
+layout_mode = 0
+offset_left = 805.0
+offset_top = 430.0
+offset_right = 950.0
+offset_bottom = 551.0
+text = "Story"
+
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Story" to="." method="_on_story_pressed"]

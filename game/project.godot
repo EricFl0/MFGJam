@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="MFGJam"
-run/main_scene="uid://cee37f34p1187"
+run/main_scene="uid://b540w62bbtdi7"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
