@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_mf064")
+speed = 1.0
 texture = ExtResource("2_dc25j")
 tag = "horse"
 metadata/_custom_type_script = "uid://cn4ur38w33bk1"

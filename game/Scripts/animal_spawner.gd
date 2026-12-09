@@ -22,15 +22,15 @@ func _process(_delta: float) -> void:
 func _on_timer_timeout() -> void:
 	#print("times up")
 	
-	var new_animal = animal_scene.instantiate()
-	var new_animal_texture = animals.pick_random()
-	new_animal.position = Vector2(randf_range(200, 700), 500)
+	#var new_animal = animal_scene.instantiate()
+	#var new_animal_texture = animals.pick_random()
+	#new_animal.position = Vector2(randf_range(200, 700), 500)
 	#new_animal.tag = new_animal_texture.resource_path
-	new_animal.speed = 100
+	#new_animal.speed = 100
 	#new_animal.points = 50
-	new_animal.get_node("Sprite2D").texture = new_animal_texture
-	add_child(new_animal)
-	new_animal.deform()
+	#new_animal.get_node("Sprite2D").texture = new_animal_texture
+	#add_child(new_animal)
+	#new_animal.deform()
 	
 	spawn_animal(animal_stats.pick_random())
 	#var animal = animal_scene.instantiate()
