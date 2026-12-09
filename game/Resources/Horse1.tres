@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AnimalStats" format=3 uid="uid://dxqxvumg68jqr"]
+
+[ext_resource type="Script" uid="uid://cn4ur38w33bk1" path="res://Scripts/AnimalStats.gd" id="1_mf064"]
+[ext_resource type="Texture2D" uid="uid://bhti8xlmduaeo" path="res://assets/horse.png" id="2_dc25j"]
+
+[resource]
+script = ExtResource("1_mf064")
+texture = ExtResource("2_dc25j")
+tag = "horse"
+metadata/_custom_type_script = "uid://cn4ur38w33bk1"

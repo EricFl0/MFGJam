@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AnimalStats" format=3 uid="uid://civ1ix5yqsfii"]
+
+[ext_resource type="Script" uid="uid://cn4ur38w33bk1" path="res://Scripts/AnimalStats.gd" id="1_s161p"]
+[ext_resource type="Texture2D" uid="uid://dfmvfkhi2fru3" path="res://assets/cat.png" id="2_e4621"]
+
+[resource]
+script = ExtResource("1_s161p")
+speed = 300.0
+texture = ExtResource("2_e4621")
+tag = "cat"
+metadata/_custom_type_script = "uid://cn4ur38w33bk1"

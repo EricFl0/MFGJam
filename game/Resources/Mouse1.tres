@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AnimalStats" format=3 uid="uid://cnh4oxnndhwap"]
+
+[ext_resource type="Script" uid="uid://cn4ur38w33bk1" path="res://Scripts/AnimalStats.gd" id="1_8rlod"]
+[ext_resource type="Texture2D" uid="uid://bpuiev5jpa5k" path="res://assets/rat.png" id="2_02l4l"]
+
+[resource]
+script = ExtResource("1_8rlod")
+speed = 600.0
+texture = ExtResource("2_02l4l")
+tag = "mouse"
+metadata/_custom_type_script = "uid://cn4ur38w33bk1"

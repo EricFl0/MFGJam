@@ -3,7 +3,10 @@ extends Node
 @export var animals: Array[Texture2D]
 
 var animal_stats: Array[AnimalStats] = [
-	preload("res://Resources/Dog1.tres")
+	preload("res://Resources/Dog1.tres"),
+	preload("res://Resources/Cat1.tres"),
+	preload("res://Resources/Mouse1.tres"),
+	preload("res://Resources/Horse1.tres")
 ]
 
 # Called when the node enters the scene tree for the first time.

@@ -23,6 +23,7 @@ func _ready() -> void:
 	sprite.material = sprite.material.duplicate()
 	
 	speed = stats.speed
+	sprite.texture = stats.texture
 	
 	var random_dir = Vector2(randf_range(-1, 1), randf_range(-1, 1)).normalized()
 	body.linear_velocity = random_dir * speed
