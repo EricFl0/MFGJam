@@ -3,17 +3,29 @@ extends Node
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	$Timer.wait_time = Global.roundTime
 	
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	pass
+	if Global.lives < 1:
+		print("Game over!!")
+		$"../Game Over".visible = true
+		print(Global.score)
+		if $"../AudioStreamPlayer".pitch_scale > 0.01:
+			$"../AudioStreamPlayer".pitch_scale -= 0.01
+		if Engine.time_scale > 0:
+			Engine.time_scale -= 0.01
+			#add game over screen with bool ig
 
-
-func _on_timer_timeout() -> void:
-	#every minute / % seconds there should be an upgrade that changes the speed or timer
+func _on_timer_timeout() -> void: 
+	
+	print("wait for signal to continue, upgrade time")
+	#get_tree().paused = true
+	#$Timer.start(Global.roundTime)
+	Engine.time_scale += 0.05
+	$"../AudioStreamPlayer".pitch_scale += 0.05
 	pass
 
 

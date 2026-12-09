@@ -24,12 +24,18 @@ func _on_body_entered(body: Node2D) -> void:
 		body.get_parent().queue_free()
 
 func spawn_dog_without_mouse() -> void:
+	
+	Global.score += 1
+	
 	if new_dog_count <= 10:
 		new_dog_count += 1
 		var new_dog = dog_scene.instantiate()
+	
 
 		new_dog.position = Vector2.ZERO 
 		new_dog.speed = 20
+		var timer = new_dog.get_node("Timer")
+		timer.stop()
 		
 		var rigid_body = new_dog.get_node_or_null("RigidBody2D")
 		if rigid_body:
@@ -41,5 +47,6 @@ func spawn_dog_without_mouse() -> void:
 			collision_shape.shape.size *= 0.3
 
 		add_child.call_deferred(new_dog)
+		
 	else:
 		print("Max dog count reached. Cannot spawn more dogs.")
