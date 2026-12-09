@@ -1,6 +1,6 @@
 extends Area2D
 
-@onready var dog_scene: PackedScene = preload("res://Scenes/dog.tscn")
+@onready var animal_scene: PackedScene = preload("res://Scenes/animal.tscn")
 
 var own_position := Vector2.ZERO
 var new_dog_count := 0
@@ -29,7 +29,7 @@ func spawn_dog_without_mouse() -> void:
 	
 	if new_dog_count <= 10:
 		new_dog_count += 1
-		var new_dog = dog_scene.instantiate()
+		var new_dog = animal_scene.instantiate()
 	
 
 		new_dog.position = Vector2.ZERO 

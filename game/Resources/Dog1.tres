@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AnimalStats" format=3 uid="uid://bw8wbhydcm3be"]
+
+[ext_resource type="Script" uid="uid://cn4ur38w33bk1" path="res://Scripts/AnimalStats.gd" id="1_xmk4t"]
+[ext_resource type="Texture2D" uid="uid://dab1ibemftl6g" path="res://assets/dog.png" id="2_pyimx"]
+
+[resource]
+script = ExtResource("1_xmk4t")
+speed = 200.0
+texture = ExtResource("2_pyimx")
+tag = "dog"
+metadata/_custom_type_script = "uid://cn4ur38w33bk1"
