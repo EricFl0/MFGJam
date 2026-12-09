@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SelectUpgrade" format=3 uid="uid://dgrbo8uvqk53o"]
+
+[ext_resource type="Script" uid="uid://bgqbkyh7u4y5t" path="res://Resources/Upgrades/Upgrade_Resources.gd" id="1_cmgix"]
+
+[resource]
+script = ExtResource("1_cmgix")
+type = "negative"
+description = "Increases speed of all animals by 50%"
+value = 50.0
+metadata/_custom_type_script = "uid://bgqbkyh7u4y5t"

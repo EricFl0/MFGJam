@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://dalia6lxvunbi" path="res://assets/Project_2.mp3" id="8_v7gqg"]
 [ext_resource type="Texture2D" uid="uid://csbo72ve5f0pa" path="res://assets/heart.png" id="10_2ooml"]
 [ext_resource type="Script" uid="uid://beg1xxq86lfxe" path="res://Scenes/live_index.gd" id="11_p20hg"]
+[ext_resource type="PackedScene" uid="uid://bauisfh1cc0r5" path="res://Scenes/Upgrade.tscn" id="12_p20hg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qabgp"]
 size = Vector2(1154, 23.5)
@@ -107,3 +108,10 @@ texture = ExtResource("10_2ooml")
 expand_mode = 1
 stretch_mode = 1
 script = ExtResource("11_p20hg")
+
+[node name="Upgrade" parent="." unique_id=113091334 instance=ExtResource("12_p20hg")]
+visible = false
+offset_left = -5.0
+offset_top = -8.0
+offset_right = -5.0
+offset_bottom = -8.0

@@ -1,6 +1,10 @@
 extends Node
 
 
+var gameover : bool = false
+
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$Timer.wait_time = Global.roundTime
@@ -9,8 +13,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if Global.lives < 1:
+	if Global.lives < 1 and !gameover:
 		print("Game over!!")
+		gameover = true
 		$"../Game Over".visible = true
 		print(Global.score)
 		if $"../AudioStreamPlayer".pitch_scale > 0.01:
@@ -22,7 +27,13 @@ func _process(_delta: float) -> void:
 func _on_timer_timeout() -> void: 
 	
 	print("wait for signal to continue, upgrade time")
-	#get_tree().paused = true
+	get_tree().paused = true
+	
+	var upgradeScreen = $"../Upgrade"
+	
+	upgradeScreen.visible = true
+	
+	#upgrade.visible = true	
 	#$Timer.start(Global.roundTime)
 	Engine.time_scale += 0.05
 	$"../AudioStreamPlayer".pitch_scale += 0.05
@@ -32,3 +43,8 @@ func _on_timer_timeout() -> void:
 func _animal_fucking_explodes() -> void:
 	var explosion = $explosion
 	explosion.play()
+	
+	
+func handleUpgrades() -> void:
+	pass
+	

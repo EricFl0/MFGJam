@@ -5,6 +5,7 @@
 
 [node name="Game Over" type="CanvasLayer" unique_id=164553433]
 layer = 10
+visible = false
 script = ExtResource("1_8fo1c")
 
 [node name="Background" type="TextureRect" parent="." unique_id=2072682264]

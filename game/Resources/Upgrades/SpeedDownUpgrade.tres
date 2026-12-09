@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SelectUpgrade" format=3 uid="uid://bcmw1ct37fmm7"]
+
+[ext_resource type="Script" uid="uid://bgqbkyh7u4y5t" path="res://Resources/Upgrades/Upgrade_Resources.gd" id="1_53xlt"]
+
+[resource]
+script = ExtResource("1_53xlt")
+type = "positive"
+description = "Lowers Speed of all Animals by 25%"
+value = 0.25
+metadata/_custom_type_script = "uid://bgqbkyh7u4y5t"

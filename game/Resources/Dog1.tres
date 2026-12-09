@@ -8,4 +8,7 @@ script = ExtResource("1_xmk4t")
 speed = 200.0
 texture = ExtResource("2_pyimx")
 tag = "dog"
+spawnRate = 1.0
+points = 5.0
+sizeScale = 1.0
 metadata/_custom_type_script = "uid://cn4ur38w33bk1"
