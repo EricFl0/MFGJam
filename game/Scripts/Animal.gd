@@ -6,8 +6,7 @@ var dragging := false
 var mouse_offset := Vector2.ZERO
 var mouse_inside := false
 
-@export var speed: int = 200
-@export var animal_picture: Texture
+@export var stats: AnimalStats
 
 @onready var timer: Timer = $Timer
 @onready var sprite: Sprite2D = $Sprite2D
@@ -15,9 +14,15 @@ var mouse_inside := false
 @onready var explosionSFX: AudioStreamPlayer = $explosion
 @onready var explosionGIF: AnimatedSprite2D = $RigidBody2D/explosionGif
 
+var speed: float
+
+
+
+
 func _ready() -> void:
 	sprite.material = sprite.material.duplicate()
 	
+	speed = stats.speed
 	
 	var random_dir = Vector2(randf_range(-1, 1), randf_range(-1, 1)).normalized()
 	body.linear_velocity = random_dir * speed
