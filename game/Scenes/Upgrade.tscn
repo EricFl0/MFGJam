@@ -103,6 +103,7 @@ offset_bottom = 314.0
 text = "Select"
 
 [node name="Field1" type="NinePatchRect" parent="Panel" unique_id=1004556245]
+top_level = true
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5095486

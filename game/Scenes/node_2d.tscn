@@ -24,7 +24,9 @@ fill_from = Vector2(1, 0)
 
 [node name="Arena" type="StaticBody2D" unique_id=1967727552]
 
-[node name="Upgrade" parent="." unique_id=113091334 instance=ExtResource("12_p20hg")]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1472307928]
+
+[node name="Upgrade" parent="CanvasLayer" unique_id=113091334 instance=ExtResource("12_p20hg")]
 visible = false
 offset_left = -5.0
 offset_top = -8.0

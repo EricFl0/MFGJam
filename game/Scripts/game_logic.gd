@@ -28,8 +28,8 @@ func _on_timer_timeout() -> void:
 	
 	print("wait for signal to continue, upgrade time")
 	get_tree().paused = true
-	
-	var upgradeScreen = $"../Upgrade"
+
+	var upgradeScreen = 	$"../CanvasLayer/Upgrade"
 	
 	upgradeScreen.visible = true
 	await GlobalSignals.finished_Upgrade
