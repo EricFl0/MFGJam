@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://lm7xwq8f2ppm" path="res://Scripts/score_counter.gd" id="8_chwn1"]
 [ext_resource type="AudioStream" uid="uid://dalia6lxvunbi" path="res://assets/Project_2.mp3" id="8_v7gqg"]
 [ext_resource type="PackedScene" uid="uid://cd7tvej2dbt7d" path="res://Scenes/pause_menu.tscn" id="9_chwn1"]
+[ext_resource type="Texture2D" uid="uid://csbo72ve5f0pa" path="res://assets/heart.png" id="10_2ooml"]
+[ext_resource type="Script" uid="uid://beg1xxq86lfxe" path="res://Scenes/live_index.gd" id="11_p20hg"]
 [ext_resource type="PackedScene" uid="uid://bauisfh1cc0r5" path="res://Scenes/Upgrade.tscn" id="12_p20hg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qabgp"]
@@ -102,3 +104,12 @@ offset_top = 36.0
 offset_right = 1065.0
 offset_bottom = 59.0
 script = ExtResource("8_chwn1")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=99138963]
+offset_left = 855.0
+offset_top = 32.0
+offset_right = 952.0
+offset_bottom = 64.0
+texture = ExtResource("10_2ooml")
+stretch_mode = 1
+script = ExtResource("11_p20hg")
