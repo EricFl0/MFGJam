@@ -35,5 +35,14 @@ offset_right = 950.0
 offset_bottom = 551.0
 text = "Story"
 
+[node name="Credits" type="Button" parent="." unique_id=1690872002]
+layout_mode = 0
+offset_left = 71.0
+offset_top = 449.0
+offset_right = 235.0
+offset_bottom = 562.0
+text = "Credits"
+
 [connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="Story" to="." method="_on_story_pressed"]
+[connection signal="pressed" from="Credits" to="." method="_on_credits_pressed"]

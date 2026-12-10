@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dvr61yat3kyx7"]
+
+[ext_resource type="Script" uid="uid://cad46w8ea4its" path="res://Scripts/creditpage.gd" id="1_5behb"]
+
+[node name="CreditPage" type="Node2D" unique_id=569285110]
+script = ExtResource("1_5behb")
+
+[node name="creditText" type="Label" parent="." unique_id=1014949297]
+offset_left = 506.0
+offset_top = 326.0
+offset_right = 646.0
+offset_bottom = 349.0
+text = "Some credits here"
+
+[node name="resumeButton" type="Button" parent="." unique_id=2036259072]
+offset_left = 522.0
+offset_top = 583.0
+offset_right = 662.0
+offset_bottom = 614.0
+text = "Go back to menu"
+
+[connection signal="pressed" from="resumeButton" to="." method="_on_resume_button_pressed"]
