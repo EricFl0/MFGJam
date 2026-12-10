@@ -1,0 +1,13 @@
+[gd_resource type="Theme" format=3 uid="uid://cj8oe37r7uirf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ikj4t"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pt5ib"]
+content_margin_left = 15.0
+content_margin_top = 10.0
+content_margin_right = 15.0
+content_margin_bottom = 10.0
+
+[resource]
+Label/styles/focus = SubResource("StyleBoxFlat_ikj4t")
+Label/styles/normal = SubResource("StyleBoxEmpty_pt5ib")

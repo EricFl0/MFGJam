@@ -31,6 +31,7 @@ visible = false
 [node name="Game Over" parent="." unique_id=164553433 instance=ExtResource("1_chwn1")]
 
 [node name="PauseMenu" parent="." unique_id=2021268369 instance=ExtResource("9_chwn1")]
+visible = false
 
 [node name="GameLogic" parent="." unique_id=650271833 instance=ExtResource("7_wjtap")]
 

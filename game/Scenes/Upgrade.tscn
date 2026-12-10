@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://bauisfh1cc0r5"]
 
 [ext_resource type="Script" uid="uid://cfvqos7lli5ui" path="res://Scripts/upgrade.gd" id="1_6w8xc"]
+[ext_resource type="Theme" uid="uid://cj8oe37r7uirf" path="res://Resources/uitheme1.tres" id="1_f760y"]
 [ext_resource type="Texture2D" uid="uid://dx7bkckgw2vqb" path="res://assets/polaroid.png" id="1_g2cgu"]
+[ext_resource type="LabelSettings" uid="uid://covarq5atgld6" path="res://Resources/positiveFieldSetting.tres" id="4_pt5ib"]
+[ext_resource type="LabelSettings" uid="uid://dgyv63i5tv1ot" path="res://Resources/redSetting.tres" id="5_q44um"]
 
 [sub_resource type="Theme" id="Theme_qabgp"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_qabgp"]
 
 [node name="Upgrade" type="Control" unique_id=113091334]
 process_mode = 3
@@ -15,6 +16,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_f760y")
 script = ExtResource("1_6w8xc")
 
 [node name="Panel" type="Panel" parent="." unique_id=301665493]
@@ -62,44 +64,50 @@ metadata/_edit_use_anchors_ = true
 [node name="PositiveLabel" type="Label" parent="Panel/Field2/VBoxContainer" unique_id=1415386878]
 layout_mode = 2
 text = "Positive Effect"
+label_settings = ExtResource("4_pt5ib")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PositiveField" type="Label" parent="Panel/Field2/VBoxContainer" unique_id=1860997010]
 layout_mode = 2
-text = "
-
-"
-label_settings = SubResource("LabelSettings_qabgp")
+theme = ExtResource("1_f760y")
+label_settings = ExtResource("4_pt5ib")
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="NegativeLabel" type="Label" parent="Panel/Field2/VBoxContainer" unique_id=1262890398]
 layout_mode = 2
 text = "Negative Effect"
+label_settings = ExtResource("5_q44um")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="NegativeField" type="Label" parent="Panel/Field2/VBoxContainer" unique_id=1448849364]
 layout_mode = 2
+theme = ExtResource("1_f760y")
+theme_type_variation = &"negative"
+label_settings = ExtResource("5_q44um")
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="Label" type="Label" parent="Panel/Field2" unique_id=1094342641]
 layout_mode = 0
-offset_left = 18.0
-offset_top = 12.0
-offset_right = 285.0
-offset_bottom = 48.0
+offset_left = 16.0
+offset_top = 4.0
+offset_right = 283.0
+offset_bottom = 67.0
+theme = ExtResource("1_f760y")
 text = "Select a new modifier!"
 horizontal_alignment = 1
 
 [node name="Button2" type="Button" parent="Panel/Field2" unique_id=342572592]
 layout_mode = 0
-offset_left = 12.0
-offset_top = 283.0
-offset_right = 288.0
-offset_bottom = 314.0
+offset_left = 15.0
+offset_top = 298.0
+offset_right = 291.0
+offset_bottom = 329.0
 text = "Select"
 
 [node name="Field1" type="NinePatchRect" parent="Panel" unique_id=1004556245]
@@ -143,44 +151,53 @@ metadata/_edit_use_anchors_ = true
 [node name="PositiveLabel" type="Label" parent="Panel/Field1/VBoxContainer" unique_id=1015696968]
 layout_mode = 2
 text = "Positive Effect"
+label_settings = ExtResource("4_pt5ib")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PositiveField" type="Label" parent="Panel/Field1/VBoxContainer" unique_id=557204411]
 layout_mode = 2
-text = "
-
-"
-label_settings = SubResource("LabelSettings_qabgp")
+theme = ExtResource("1_f760y")
+text = "test text"
+label_settings = ExtResource("4_pt5ib")
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="NegativeLabel" type="Label" parent="Panel/Field1/VBoxContainer" unique_id=636528252]
 layout_mode = 2
+theme = ExtResource("1_f760y")
 text = "Negative Effect"
+label_settings = ExtResource("5_q44um")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="NegativeField" type="Label" parent="Panel/Field1/VBoxContainer" unique_id=375443097]
 layout_mode = 2
+theme = ExtResource("1_f760y")
+theme_type_variation = &"negative"
+text = "test"
+label_settings = ExtResource("5_q44um")
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="Label" type="Label" parent="Panel/Field1" unique_id=5917528]
 layout_mode = 0
-offset_left = 18.0
-offset_top = 12.0
-offset_right = 285.0
-offset_bottom = 48.0
+offset_left = 13.5286255
+offset_top = 1.9043274
+offset_right = 280.52863
+offset_bottom = 64.90433
 text = "Select a new modifier!"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="Button1" type="Button" parent="Panel/Field1" unique_id=1836224003]
 layout_mode = 0
-offset_left = 12.0
-offset_top = 283.0
-offset_right = 288.0
-offset_bottom = 314.0
+offset_left = 11.5286255
+offset_top = 296.90433
+offset_right = 287.52863
+offset_bottom = 327.90433
 text = "Select"
 
 [node name="Field3" type="NinePatchRect" parent="Panel" unique_id=183308410]
@@ -222,43 +239,52 @@ metadata/_edit_use_anchors_ = true
 
 [node name="PositiveLabel" type="Label" parent="Panel/Field3/VBoxContainer" unique_id=294229370]
 layout_mode = 2
+theme = ExtResource("1_f760y")
 text = "Positive Effect"
+label_settings = ExtResource("4_pt5ib")
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="PositiveField" type="Label" parent="Panel/Field3/VBoxContainer" unique_id=1888514702]
 layout_mode = 2
-text = "
-
-"
-label_settings = SubResource("LabelSettings_qabgp")
+theme = ExtResource("1_f760y")
+text = "test"
+label_settings = ExtResource("4_pt5ib")
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="NegativeLabel" type="Label" parent="Panel/Field3/VBoxContainer" unique_id=1544228973]
 layout_mode = 2
+theme = ExtResource("1_f760y")
 text = "Negative Effect"
+label_settings = ExtResource("5_q44um")
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="NegativeField" type="Label" parent="Panel/Field3/VBoxContainer" unique_id=612464841]
 layout_mode = 2
+theme = ExtResource("1_f760y")
+label_settings = ExtResource("5_q44um")
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="Label" type="Label" parent="Panel/Field3" unique_id=1237448784]
 layout_mode = 0
-offset_left = 18.0
-offset_top = 12.0
-offset_right = 285.0
-offset_bottom = 48.0
+offset_left = 19.0
+offset_top = 2.0
+offset_right = 286.0
+offset_bottom = 65.0
 text = "Select a new modifier!"
 horizontal_alignment = 1
 
 [node name="Button3" type="Button" parent="Panel/Field3" unique_id=439320527]
 layout_mode = 0
-offset_left = 12.0
-offset_top = 283.0
-offset_right = 288.0
-offset_bottom = 314.0
+offset_left = 13.0
+offset_top = 299.0
+offset_right = 289.0
+offset_bottom = 330.0
 text = "Select"
