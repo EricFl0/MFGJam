@@ -9,6 +9,8 @@ var animal_stats: Array[AnimalStats] = [
 	preload("res://Resources/Animals/Horse1.tres")
 ]
 
+var rng := RandomNumberGenerator.new()
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$Timer.start()
@@ -32,9 +34,14 @@ func _on_timer_timeout() -> void:
 	#add_child(new_animal)
 	#new_animal.deform()
 	
-	var new_animal = animal_stats.pick_random()
+	var weights := PackedFloat32Array()
+	for animal in animal_stats:
+		if animal.spawnable == true:
+			weights.append(animal.spawnRate)
+		
+	print(weights)
 	
-	spawn_animal(animal_stats.pick_random())
+	spawn_animal(animal_stats[rng.rand_weighted(weights)])
 	#var animal = animal_scene.instantiate()
 
 

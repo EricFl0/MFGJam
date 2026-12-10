@@ -1,16 +1,14 @@
 [gd_scene format=3 uid="uid://cf7irx0lg8hd7"]
 
 [ext_resource type="Script" uid="uid://c5o6vvenv8yoy" path="res://Scripts/animal_spawner.gd" id="1_6eryt"]
-[ext_resource type="PackedScene" uid="uid://ejcqmp7ruw2j" path="res://Scenes/animal.tscn" id="2_l14f1"]
 [ext_resource type="Texture2D" uid="uid://dfmvfkhi2fru3" path="res://assets/cat.png" id="3_hdbuf"]
 [ext_resource type="Texture2D" uid="uid://dab1ibemftl6g" path="res://assets/dog.png" id="4_gq13i"]
 
 [node name="AnimalSpawner" type="Node" unique_id=124832496]
 script = ExtResource("1_6eryt")
-animal_scene = ExtResource("2_l14f1")
 animals = Array[Texture2D]([ExtResource("3_hdbuf"), ExtResource("4_gq13i")])
 
 [node name="Timer" type="Timer" parent="." unique_id=91796820]
-wait_time = 2.115
+wait_time = 2.0
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

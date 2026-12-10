@@ -9,6 +9,7 @@ speed = 200.0
 texture = ExtResource("2_jj55t")
 tag = "dog"
 spawnRate = 1.0
+spawnable = true
 points = 5.0
 sizeScale = 1.0
 lifetime = 10.0
