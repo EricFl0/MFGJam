@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://lm7xwq8f2ppm" path="res://Scripts/score_counter.gd" id="8_chwn1"]
 [ext_resource type="AudioStream" uid="uid://dalia6lxvunbi" path="res://assets/Project_2.mp3" id="8_v7gqg"]
 [ext_resource type="PackedScene" uid="uid://cd7tvej2dbt7d" path="res://Scenes/pause_menu.tscn" id="9_chwn1"]
+[ext_resource type="PackedScene" uid="uid://bauisfh1cc0r5" path="res://Scenes/Upgrade.tscn" id="12_p20hg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qabgp"]
 size = Vector2(1154, 23.5)
@@ -21,6 +22,11 @@ gradient = SubResource("Gradient_fq7p6")
 fill_from = Vector2(1, 0)
 
 [node name="Arena" type="StaticBody2D" unique_id=1967727552]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=875723820]
+
+[node name="Upgrade" parent="CanvasLayer" unique_id=113091334 instance=ExtResource("12_p20hg")]
+visible = false
 
 [node name="Game Over" parent="." unique_id=164553433 instance=ExtResource("1_chwn1")]
 
