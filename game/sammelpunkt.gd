@@ -30,52 +30,89 @@ func _ready() -> void:
 		house_picture.texture = stats.house_picture
 		current_animal = stats.current_animal
 		max_space_in_house = stats.max_space_in_house
-		space_label.text =  str(space_in_house) + "/" + str(max_space_in_house)
-
+		space_label.text = str(space_in_house) + "/" + str(max_space_in_house)
+		
+		match current_animal:
+			"dog":
+				animal_status = animal_stats[0]
+			"cat":
+				animal_status = animal_stats[1]
+			"mouse":
+				animal_status = animal_stats[2]
+			"horse":
+				animal_status = animal_stats[3]
 	else:
 		print("Stats resource is not assigned to the house.")
 
+
+
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if current_animal == "dog":
-		animal_status = animal_stats[0]
-	elif current_animal == "cat":
-		animal_status = animal_stats[1]
-	elif current_animal == "mouse":
-		animal_status = animal_stats[2]
-	elif current_animal == "horse":
-		animal_status = animal_stats[3]
-
 	if space_in_house >= max_space_in_house:
 		print("House is full!")
 		house_full_signal.emit()
+
+	if Global.currently_dragged != null and is_instance_valid(Global.currently_dragged):
+		var dragged_animal = Global.currently_dragged
+		var animal_body: RigidBody2D = dragged_animal.get_node("RigidBody2D")
+		
+		var area_shape: CollisionShape2D = $Sammelarea
+		var shape_rect = area_shape.shape.get_rect()
+		
+		var global_rect = Rect2(
+			area_shape.global_position + shape_rect.position * area_shape.global_scale,
+			shape_rect.size * area_shape.global_scale
+		)
+		
+		if global_rect.has_point(animal_body.global_position):
+			collect_animal(dragged_animal)
 	
+func collect_animal(animal_node: Node2D) -> void:
+	if not is_instance_valid(animal_node) or animal_node.is_queued_for_deletion():
+		return
 
-
-func _on_body_entered(body: Node2D) -> void:
-	var parent_node = body.get_parent()
-	var parent_stats = parent_node.stats
-	if parent_stats.tag == current_animal:
+	if animal_node.stats.tag == current_animal:
 		space_in_house += 1
-		space_label.text =  str(space_in_house) + "/" + str(max_space_in_house)
+		space_label.text = str(space_in_house) + "/" + str(max_space_in_house)
 		print("Right Animal.")
 		spawn_animal_without_mouse()
 	else:
 		print("Wrong Animal.")
 
+	if Global.currently_dragged == animal_node:
+		Global.currently_dragged = null
+	animal_node.queue_free()
+
+func _on_body_entered(body: Node2D) -> void:
+	if not (body is RigidBody2D):
+		return
 		
-	if body is RigidBody2D:
-		body.get_parent().queue_free()
+	var parent_node = body.get_parent()
+	if not parent_node or not ("stats" in parent_node) or parent_node.is_queued_for_deletion():
+		return
+
+	var parent_stats = parent_node.stats
+	if parent_stats.tag == current_animal:
+		space_in_house += 1
+		space_label.text = str(space_in_house) + "/" + str(max_space_in_house)
+		print("Right Animal.")
+		spawn_animal_without_mouse()
+	else:
+		print("Wrong Animal.")
+
+	parent_node.queue_free()
 
 func spawn_animal_without_mouse() -> void:
-	
 	Global.score += 1
 
 	var spawned_animal = animal_scene.instantiate()
 	spawned_animal.position = Vector2.ZERO
 	spawned_animal.stats = animal_status
-	var timer = spawned_animal.get_node("Timer")
-	timer.stop()
+	
+	var timer = spawned_animal.get_node_or_null("Timer")
+	if timer:
+		timer.stop()
 		
 	var rigid_body = spawned_animal.get_node_or_null("RigidBody2D")
 	if rigid_body:

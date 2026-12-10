@@ -33,20 +33,20 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	if dragging:
-		$RigidBody2D.collision_layer = 2
-		$RigidBody2D.collision_mask = 2
+		body.collision_layer = 2
+		body.collision_mask = 2
+		body.gravity_scale = 0.0
 		body.linear_velocity = Vector2.ZERO
 		body.global_position = get_global_mouse_position() + mouse_offset
 		timer.stop()
 	else:
-		$RigidBody2D.collision_layer = 1
-		$RigidBody2D.collision_mask = 1
+		body.collision_layer = 1
+		body.collision_mask = 1
 		if body.linear_velocity.length() < 10.0:
 			body.linear_velocity = Vector2(randf_range(-1, 1), randf_range(-1, 1)).normalized() * speed
 		else:
 			body.linear_velocity = body.linear_velocity.normalized() * speed
 
-	# Sprite folgt dem RigidBody2D (falls Sprite2D nicht schon Kind vom RigidBody2D ist)
 	sprite.global_position = body.global_position
 
 func _on_rigid_body_2d_mouse_shape_entered(_shape_idx: int) -> void:
@@ -58,12 +58,12 @@ func _on_rigid_body_2d_mouse_shape_exited(_shape_idx: int) -> void:
 	#print("outside")
 
 func _on_rigid_body_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed and mouse_inside:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if Global.currently_dragged == null:
+			Global.currently_dragged = self
 			mouse_offset = body.global_position - get_global_mouse_position()
 			dragging = true
-		else:
-			dragging = false
+			get_viewport().set_input_as_handled()
 
 func deform() -> void:
 	
@@ -109,3 +109,23 @@ func _on_explosion_gif_animation_finished() -> void:
 	
 func get_timer() -> Timer:
 	return timer #god i wish this worked
+
+func _input(event: InputEvent) -> void:
+	if dragging and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+		stop_dragging()
+
+func stop_dragging() -> void:
+	dragging = false
+	if Global.currently_dragged == self:
+		Global.currently_dragged = null
+	timer.start()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_MOUSE_EXIT or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		if dragging:
+			stop_dragging()
+
+func _exit_tree() -> void:
+	# Für den Fall, wenn Tier im Sammelpunkt ist
+	if Global.currently_dragged == self:
+		Global.currently_dragged = null

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b0msob18dl8uc"]
 
 [ext_resource type="Script" uid="uid://c7jio7yvcnnsa" path="res://sammelpunkt.gd" id="1_oxrk4"]
-[ext_resource type="Resource" uid="uid://c2j81b4f8m4q0" path="res://Resources/Houses/Horse_House.tres" id="2_lq547"]
+[ext_resource type="Resource" uid="uid://c03fb7xqk6u6v" path="res://Resources/Houses/Cat_House.tres" id="2_lq547"]
 [ext_resource type="Texture2D" uid="uid://dcb5yv60rmbt7" path="res://assets/houses/dog_house.png" id="2_y1xlw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pjbv1"]
