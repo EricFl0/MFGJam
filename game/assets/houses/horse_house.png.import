@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcb5yv60rmbt7"
-path="res://.godot/imported/dog_house.png-7596ae84f479a0ad2a77a26fa37fd14e.ctex"
+uid="uid://cpac4h1bps5x6"
+path="res://.godot/imported/horse_house.png-84acbb3af1a1e2b5a4f034d13aa0b629.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/dog_house.png"
-dest_files=["res://.godot/imported/dog_house.png-7596ae84f479a0ad2a77a26fa37fd14e.ctex"]
+source_file="res://assets/houses/horse_house.png"
+dest_files=["res://.godot/imported/horse_house.png-84acbb3af1a1e2b5a4f034d13aa0b629.ctex"]
 
 [params]
 

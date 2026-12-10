@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="HouseStats" format=3 uid="uid://basjpbhn4nawo"]
+
+[ext_resource type="Texture2D" uid="uid://crpp6ehqlgvxd" path="res://assets/houses/mouse_house.png" id="1_jxxyy"]
+[ext_resource type="Script" uid="uid://6pvo7iks1rep" path="res://Scripts/HouseStats.gd" id="1_ssc2w"]
+
+[resource]
+script = ExtResource("1_ssc2w")
+house_picture = ExtResource("1_jxxyy")
+current_animal = "mouse"
+max_space_in_house = 1.0
+metadata/_custom_type_script = "uid://6pvo7iks1rep"

@@ -44,7 +44,6 @@ func _animal_fucking_explodes() -> void:
 	var explosion = $explosion
 	explosion.play()
 	
-	
 func handleUpgrades() -> void:
 	pass
 	

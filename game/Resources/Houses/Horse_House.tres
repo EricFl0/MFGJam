@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="HouseStats" format=3 uid="uid://c2j81b4f8m4q0"]
+
+[ext_resource type="Script" uid="uid://6pvo7iks1rep" path="res://Scripts/HouseStats.gd" id="1_psquf"]
+[ext_resource type="Texture2D" uid="uid://cpac4h1bps5x6" path="res://assets/houses/horse_house.png" id="1_u5m1m"]
+
+[resource]
+script = ExtResource("1_psquf")
+house_picture = ExtResource("1_u5m1m")
+current_animal = "horse"
+max_space_in_house = 1.0
+metadata/_custom_type_script = "uid://6pvo7iks1rep"

@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://b0msob18dl8uc"]
 
 [ext_resource type="Script" uid="uid://c7jio7yvcnnsa" path="res://sammelpunkt.gd" id="1_oxrk4"]
-[ext_resource type="Texture2D" uid="uid://dcb5yv60rmbt7" path="res://assets/dog_house.png" id="2_y1xlw"]
+[ext_resource type="Resource" uid="uid://c2j81b4f8m4q0" path="res://Resources/Houses/Horse_House.tres" id="2_lq547"]
+[ext_resource type="Texture2D" uid="uid://dcb5yv60rmbt7" path="res://assets/houses/dog_house.png" id="2_y1xlw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pjbv1"]
 
@@ -25,6 +26,7 @@ size = Vector2(36.097565, 8)
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_oxrk4")
+stats = ExtResource("2_lq547")
 
 [node name="Sammelarea" type="CollisionShape2D" parent="." unique_id=1239556389]
 light_mask = 2
@@ -62,5 +64,13 @@ position = Vector2(1.1164967e-06, 13.999998)
 scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_o3ndp")
 debug_color = Color(0.9764706, 0, 0.40392157, 0.41960785)
+
+[node name="CurrentSpaceLabel" type="Label" parent="." unique_id=368262228]
+offset_left = -47.0
+offset_top = -331.0
+offset_right = 51.0
+offset_bottom = -243.0
+theme_override_font_sizes/font_size = 64
+text = "2/2"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
