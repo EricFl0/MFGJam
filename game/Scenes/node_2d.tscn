@@ -9,9 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dw75727kylrs" path="res://Scenes/game_logic.tscn" id="7_wjtap"]
 [ext_resource type="Script" uid="uid://lm7xwq8f2ppm" path="res://Scripts/score_counter.gd" id="8_chwn1"]
 [ext_resource type="AudioStream" uid="uid://dalia6lxvunbi" path="res://assets/Project_2.mp3" id="8_v7gqg"]
-[ext_resource type="Texture2D" uid="uid://csbo72ve5f0pa" path="res://assets/heart.png" id="10_2ooml"]
-[ext_resource type="Script" uid="uid://beg1xxq86lfxe" path="res://Scenes/live_index.gd" id="11_p20hg"]
-[ext_resource type="PackedScene" uid="uid://bauisfh1cc0r5" path="res://Scenes/Upgrade.tscn" id="12_p20hg"]
+[ext_resource type="PackedScene" uid="uid://cd7tvej2dbt7d" path="res://Scenes/pause_menu.tscn" id="9_chwn1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qabgp"]
 size = Vector2(1154, 23.5)
@@ -24,26 +22,17 @@ fill_from = Vector2(1, 0)
 
 [node name="Arena" type="StaticBody2D" unique_id=1967727552]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1472307928]
-
-[node name="Upgrade" parent="CanvasLayer" unique_id=113091334 instance=ExtResource("12_p20hg")]
-visible = false
-offset_left = -5.0
-offset_top = -8.0
-offset_right = -5.0
-offset_bottom = -8.0
-
 [node name="Game Over" parent="." unique_id=164553433 instance=ExtResource("1_chwn1")]
+
+[node name="PauseMenu" parent="." unique_id=2021268369 instance=ExtResource("9_chwn1")]
 
 [node name="GameLogic" parent="." unique_id=650271833 instance=ExtResource("7_wjtap")]
 
-[node name="Control" parent="." unique_id=304929429 node_paths=PackedStringArray("current_house") instance=ExtResource("1_6whob")]
+[node name="Control" parent="." unique_id=304929429 instance=ExtResource("1_6whob")]
 offset_left = 39.0
 offset_top = 37.0
 offset_right = 114.0
 offset_bottom = 79.0
-current_house = NodePath("../Sammelpunkt")
-metadata/_edit_use_anchors_ = true
 
 [node name="Stopwatch" parent="." unique_id=1158866461 instance=ExtResource("3_tx0tn")]
 
@@ -106,15 +95,3 @@ offset_top = 36.0
 offset_right = 1065.0
 offset_bottom = 59.0
 script = ExtResource("8_chwn1")
-metadata/_edit_use_anchors_ = true
-
-[node name="LiveIndex" type="TextureRect" parent="." unique_id=1776520042]
-offset_left = -1019.0
-offset_top = 34.0
-offset_right = -919.0
-offset_bottom = 66.0
-layout_direction = 3
-texture = ExtResource("10_2ooml")
-expand_mode = 1
-stretch_mode = 1
-script = ExtResource("11_p20hg")
