@@ -6,5 +6,7 @@
 script = ExtResource("1_53xlt")
 type = "positive"
 description = "Lowers Speed of all Animals by 25%"
-value = 0.25
+value = 0.75
+affect = "all"
+affectedStat = "speed"
 metadata/_custom_type_script = "uid://bgqbkyh7u4y5t"

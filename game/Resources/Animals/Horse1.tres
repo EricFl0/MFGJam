@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AnimalStats" format=3 uid="uid://dxqxvumg68jqr"]
+
+[ext_resource type="Script" uid="uid://cn4ur38w33bk1" path="res://Scripts/AnimalStats.gd" id="1_o0ui3"]
+[ext_resource type="Texture2D" uid="uid://bhti8xlmduaeo" path="res://assets/horse.png" id="2_kh4io"]
+
+[resource]
+script = ExtResource("1_o0ui3")
+speed = 1.0
+texture = ExtResource("2_kh4io")
+tag = "horse"
+spawnRate = 1.0
+points = 1.0
+sizeScale = 1.0
+lifetime = 30.0
+metadata/_custom_type_script = "uid://cn4ur38w33bk1"

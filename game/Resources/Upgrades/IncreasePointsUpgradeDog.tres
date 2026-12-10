@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SelectUpgrade" format=3 uid="uid://d22opyv6owj45"]
+
+[ext_resource type="Script" uid="uid://bgqbkyh7u4y5t" path="res://Resources/Upgrades/Upgrade_Resources.gd" id="1_5o5l1"]
+
+[resource]
+script = ExtResource("1_5o5l1")
+type = "positive"
+description = "Increases Points gained from Dogs by 50%"
+value = 1.5
+affect = "dog"
+affectedStat = "points"
+metadata/_custom_type_script = "uid://bgqbkyh7u4y5t"

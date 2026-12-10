@@ -7,10 +7,10 @@ signal house_full_signal
 @export var stats: HouseStats
 
 var animal_stats: Array[AnimalStats] = [
-	preload("res://Resources/Dog1.tres"),
-	preload("res://Resources/Cat1.tres"),
-	preload("res://Resources/Mouse1.tres"),
-	preload("res://Resources/Horse1.tres")
+	preload("res://Resources/Animals/Dog1.tres"),
+	preload("res://Resources/Animals/Cat1.tres"),
+	preload("res://Resources/Animals/Mouse1.tres"),
+	preload("res://Resources/Animals/Horse1.tres")
 ]
 
 @onready var house_picture: Sprite2D = $GehegeBild

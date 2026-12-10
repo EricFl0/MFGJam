@@ -32,8 +32,8 @@ func _on_timer_timeout() -> void:
 	var upgradeScreen = $"../Upgrade"
 	
 	upgradeScreen.visible = true
-	
-	#upgrade.visible = true	
+	await GlobalSignals.finished_Upgrade
+	get_tree().paused = false
 	#$Timer.start(Global.roundTime)
 	Engine.time_scale += 0.05
 	$"../AudioStreamPlayer".pitch_scale += 0.05

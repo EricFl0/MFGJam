@@ -6,5 +6,7 @@
 script = ExtResource("1_cmgix")
 type = "negative"
 description = "Increases speed of all animals by 50%"
-value = 50.0
+value = 1.5
+affect = "all"
+affectedStat = "speed"
 metadata/_custom_type_script = "uid://bgqbkyh7u4y5t"

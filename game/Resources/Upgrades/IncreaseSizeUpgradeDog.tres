@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SelectUpgrade" format=3 uid="uid://ca1q7f5s5yrs7"]
+
+[ext_resource type="Script" uid="uid://bgqbkyh7u4y5t" path="res://Resources/Upgrades/Upgrade_Resources.gd" id="1_urp6t"]
+
+[resource]
+script = ExtResource("1_urp6t")
+type = "positive"
+description = "Increases the Size of Dogs by 10%"
+value = 1.1
+affect = "dog"
+affectedStat = "sizeScale"
+metadata/_custom_type_script = "uid://bgqbkyh7u4y5t"

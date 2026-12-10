@@ -3,10 +3,10 @@ extends Node
 @export var animals: Array[Texture2D]
 
 var animal_stats: Array[AnimalStats] = [
-	preload("res://Resources/Dog1.tres"),
-	preload("res://Resources/Cat1.tres"),
-	preload("res://Resources/Mouse1.tres"),
-	preload("res://Resources/Horse1.tres")
+	preload("res://Resources/Animals/Dog1.tres"),
+	preload("res://Resources/Animals/Cat1.tres"),
+	preload("res://Resources/Animals/Mouse1.tres"),
+	preload("res://Resources/Animals/Horse1.tres")
 ]
 
 # Called when the node enters the scene tree for the first time.
@@ -31,6 +31,8 @@ func _on_timer_timeout() -> void:
 	#new_animal.get_node("Sprite2D").texture = new_animal_texture
 	#add_child(new_animal)
 	#new_animal.deform()
+	
+	var new_animal = animal_stats.pick_random()
 	
 	spawn_animal(animal_stats.pick_random())
 	#var animal = animal_scene.instantiate()

@@ -180,7 +180,6 @@ shape = SubResource("RectangleShape2D_hvaui")
 [node name="Timer" type="Timer" parent="." unique_id=1246600202]
 wait_time = 5.0
 one_shot = true
-autostart = true
 
 [connection signal="input_event" from="RigidBody2D" to="." method="_on_rigid_body_2d_input_event"]
 [connection signal="mouse_shape_entered" from="RigidBody2D" to="." method="_on_rigid_body_2d_mouse_shape_entered"]

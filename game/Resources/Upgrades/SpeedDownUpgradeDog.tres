@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SelectUpgrade" format=3 uid="uid://bfanteajdyr63"]
+
+[ext_resource type="Script" uid="uid://bgqbkyh7u4y5t" path="res://Resources/Upgrades/Upgrade_Resources.gd" id="1_0odnl"]
+
+[resource]
+script = ExtResource("1_0odnl")
+type = "positive"
+description = "Slows down Dogs by 25%"
+value = 0.75
+affect = "dog"
+affectedStat = "speed"
+metadata/_custom_type_script = "uid://bgqbkyh7u4y5t"

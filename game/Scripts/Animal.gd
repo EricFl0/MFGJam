@@ -22,8 +22,11 @@ var speed: float
 func _ready() -> void:
 	sprite.material = sprite.material.duplicate()
 	
+	self.scale = Vector2(stats.sizeScale, stats.sizeScale)
 	speed = stats.speed
 	sprite.texture = stats.texture
+	#timer.wait_time = stats.lifetime
+	timer.start(stats.lifetime)
 	
 	var random_dir = Vector2(randf_range(-1, 1), randf_range(-1, 1)).normalized()
 	body.linear_velocity = random_dir * speed
