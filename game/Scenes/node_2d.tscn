@@ -17,6 +17,7 @@
 [ext_resource type="Resource" uid="uid://c03fb7xqk6u6v" path="res://Resources/Houses/Cat_House.tres" id="15_c32x4"]
 [ext_resource type="Resource" uid="uid://basjpbhn4nawo" path="res://Resources/Houses/Mouse_House.tres" id="16_gwne5"]
 [ext_resource type="Resource" uid="uid://c2j81b4f8m4q0" path="res://Resources/Houses/Horse_House.tres" id="17_hpu6p"]
+[ext_resource type="PackedScene" uid="uid://bxxk4uib70t7i" path="res://Scenes/lansdscape.tscn" id="14_85gyg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qabgp"]
 size = Vector2(1154, 23.5)
@@ -139,3 +140,7 @@ stats = ExtResource("16_gwne5")
 position = Vector2(956.99994, 478.99997)
 scale = Vector2(0.2, 0.2)
 stats = ExtResource("17_hpu6p")
+
+[node name="Lansdscape" parent="." unique_id=216853786 instance=ExtResource("14_85gyg")]
+show_behind_parent = true
+position = Vector2(-2, -6)

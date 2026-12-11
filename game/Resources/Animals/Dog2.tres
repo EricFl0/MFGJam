@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AnimalStats" format=3 uid="uid://b8411gwmpt8mt"]
+
+[ext_resource type="Script" uid="uid://cn4ur38w33bk1" path="res://Scripts/AnimalStats.gd" id="1_6sxcx"]
+[ext_resource type="AudioStream" uid="uid://jm3ipd30peet" path="res://assets/sfx/pibble.mp3" id="2_6bph6"]
+[ext_resource type="Texture2D" uid="uid://bxhp7gi4ypg5u" path="res://assets/Geeble2.webp" id="2_6sxcx"]
+
+[resource]
+script = ExtResource("1_6sxcx")
+speed = 100.0
+texture = ExtResource("2_6sxcx")
+tag = "dog"
+spawnRate = 0.2
+spawnable = true
+points = 200.0
+sizeScale = 1.0
+lifetime = 10.0
+sfx = ExtResource("2_6bph6")
+metadata/_custom_type_script = "uid://cn4ur38w33bk1"

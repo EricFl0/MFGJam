@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cn4ur38w33bk1" path="res://Scripts/AnimalStats.gd" id="1_q2oyy"]
 [ext_resource type="Texture2D" uid="uid://dfmvfkhi2fru3" path="res://assets/cat.png" id="2_df8bu"]
+[ext_resource type="AudioStream" uid="uid://dhmmfshp2t5ud" path="res://assets/sfx/meow-1.mp3" id="2_o76si"]
 
 [resource]
 script = ExtResource("1_q2oyy")
@@ -13,4 +14,5 @@ spawnable = true
 points = 100.0
 sizeScale = 0.6
 lifetime = 10.0
+sfx = ExtResource("2_o76si")
 metadata/_custom_type_script = "uid://cn4ur38w33bk1"

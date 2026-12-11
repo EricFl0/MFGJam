@@ -9,6 +9,9 @@ const SPAWN_CLEARANCE := Vector2(12.0, 12.0)
 var animal_stats: Array[AnimalStats] = [
 	preload("res://Resources/Animals/Dog1.tres"),
 	preload("res://Resources/Animals/Cat1.tres"),
+	preload("res://Resources/Animals/Cat2.tres"),
+	preload("res://Resources/Animals/Cat3.tres"),
+	preload("res://Resources/Animals/Dog2.tres"),
 	preload("res://Resources/Animals/Mouse1.tres"),
 	preload("res://Resources/Animals/Horse1.tres")
 ]
@@ -71,6 +74,7 @@ func spawn_animal(stats: AnimalStats):
 	spawned_animal.position = spawn_position
 	get_tree().current_scene.add_child(spawned_animal)
 	spawned_animal.deform()
+	spawned_animal._playSound()
 
 func is_animal_position_free(
 	position: Vector2,

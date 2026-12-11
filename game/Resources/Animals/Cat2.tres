@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AnimalStats" format=3 uid="uid://c4j33vbuakx47"]
+
+[ext_resource type="Script" uid="uid://cn4ur38w33bk1" path="res://Scripts/AnimalStats.gd" id="1_5bx0k"]
+[ext_resource type="Texture2D" uid="uid://bnwlegqxynra6" path="res://assets/snowlepoard.png" id="2_5bx0k"]
+
+[resource]
+script = ExtResource("1_5bx0k")
+speed = 300.0
+texture = ExtResource("2_5bx0k")
+tag = "cat"
+spawnRate = 1.0
+spawnable = true
+points = 100.0
+sizeScale = 0.8
+lifetime = 10.0
+metadata/_custom_type_script = "uid://cn4ur38w33bk1"

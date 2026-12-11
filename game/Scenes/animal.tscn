@@ -181,6 +181,8 @@ shape = SubResource("RectangleShape2D_hvaui")
 wait_time = 5.0
 one_shot = true
 
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=488853668]
+
 [connection signal="input_event" from="RigidBody2D" to="." method="_on_rigid_body_2d_input_event"]
 [connection signal="mouse_shape_entered" from="RigidBody2D" to="." method="_on_rigid_body_2d_mouse_shape_entered"]
 [connection signal="mouse_shape_exited" from="RigidBody2D" to="." method="_on_rigid_body_2d_mouse_shape_exited"]
