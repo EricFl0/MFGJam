@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_y8n7q")
-type = "both"
+type = "negative"
 description = "Decreases the Spawnrate of Dogs by 25%"
 value = 0.75
 affect = "dog"

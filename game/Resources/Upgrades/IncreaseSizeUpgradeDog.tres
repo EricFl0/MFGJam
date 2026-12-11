@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_urp6t")
 type = "positive"
-description = "Increases the Size of Dogs by 10%"
+description = "Increases the Size of Cats by 10%"
 value = 1.1
-affect = "dog"
+affect = "cat"
 affectedStat = "sizeScale"
 metadata/_custom_type_script = "uid://bgqbkyh7u4y5t"
