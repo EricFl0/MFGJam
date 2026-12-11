@@ -133,7 +133,7 @@ func update_stopwatch_label():
 func _animate_tick() -> void:
 	stopwatch_label.pivot_offset = stopwatch_label.size / 2.0
 	var tween := create_tween()
-	tween.tween_property(stopwatch_label, "scale", Vector2(1.2, 1.2), 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(stopwatch_label, "scale", Vector2(1.2, 1.7), 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_property(stopwatch_label, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 
 
