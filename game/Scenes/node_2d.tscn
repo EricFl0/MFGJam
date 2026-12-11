@@ -66,7 +66,7 @@ autoplay = true
 [node name="Borders" type="StaticBody2D" parent="." unique_id=1558691549]
 
 [node name="TopBorder" type="CollisionShape2D" parent="Borders" unique_id=647174440]
-position = Vector2(576, 12.75)
+position = Vector2(576, 0)
 shape = SubResource("RectangleShape2D_qabgp")
 
 [node name="Sprite2D" type="Sprite2D" parent="Borders/TopBorder" unique_id=1154141336]
@@ -122,22 +122,22 @@ script = ExtResource("11_p20hg")
 [node name="Sammelpunkte" type="Node" parent="." unique_id=738314965]
 
 [node name="Hundehütte" parent="Sammelpunkte" unique_id=1271083908 instance=ExtResource("6_tx0tn")]
-position = Vector2(959, 204)
+position = Vector2(1058, 82.00001)
 scale = Vector2(0.2, 0.2)
 stats = ExtResource("14_85gyg")
 
 [node name="Katzenhütte" parent="Sammelpunkte" unique_id=592913836 instance=ExtResource("6_tx0tn")]
-position = Vector2(234, 207)
+position = Vector2(94.000015, 86.00001)
 scale = Vector2(0.2, 0.2)
 stats = ExtResource("15_c32x4")
 
 [node name="Mauseloch" parent="Sammelpunkte" unique_id=1249494336 instance=ExtResource("6_tx0tn")]
-position = Vector2(252.99998, 476.99997)
+position = Vector2(95, 555.99994)
 scale = Vector2(0.2, 0.2)
 stats = ExtResource("16_gwne5")
 
 [node name="Pferdestall" parent="Sammelpunkte" unique_id=1241640278 instance=ExtResource("6_tx0tn")]
-position = Vector2(956.99994, 478.99997)
+position = Vector2(1058.9999, 549.99994)
 scale = Vector2(0.2, 0.2)
 stats = ExtResource("17_hpu6p")
 

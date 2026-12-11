@@ -10,12 +10,7 @@ signal horse_house_full_signal
 
 @export var stats: HouseStats
 
-var animal_stats: Array[AnimalStats] = [
-	preload("res://Resources/Animals/Dog1.tres"),
-	preload("res://Resources/Animals/Cat1.tres"),
-	preload("res://Resources/Animals/Mouse1.tres"),
-	preload("res://Resources/Animals/Horse1.tres")
-]
+var animal_stats: Array[AnimalStats] = []
 
 @onready var house_picture: Sprite2D = $GehegeBild
 @onready var space_label: Label = $CurrentSpaceLabel
@@ -29,6 +24,7 @@ var animal_status: AnimalStats
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	animal_stats = getAnimals()
 	own_position = position
 	scale = Vector2(0.2, 0.2)
 	
@@ -38,15 +34,7 @@ func _ready() -> void:
 		max_space_in_house = stats.max_space_in_house
 		space_label.text = str(space_in_house) + "/" + str(max_space_in_house)
 		full_house_bonus = stats.full_house_bonus
-		match current_animal:
-			"dog":
-				animal_status = animal_stats[0]
-			"cat":
-				animal_status = animal_stats[1]
-			"mouse":
-				animal_status = animal_stats[2]
-			"horse":
-				animal_status = animal_stats[3]
+		current_animal = stats.current_animal
 	else:
 		print("Stats resource is not assigned to the house.")
 
@@ -62,13 +50,13 @@ func _process(_delta: float) -> void:
 		queue_free()
 		match current_animal:
 			"dog":
-				dog_house_full_signal.emit()
+				dog_house_full_signal.emit(own_position)
 			"cat":
-				cat_house_full_signal.emit()
+				cat_house_full_signal.emit(own_position)
 			"mouse":
-				mouse_house_full_signal.emit()
+				mouse_house_full_signal.emit(own_position)
 			"horse":
-				horse_house_full_signal.emit()
+				horse_house_full_signal.emit(own_position)
 		
 
 	if Global.currently_dragged != null and is_instance_valid(Global.currently_dragged):
@@ -91,46 +79,28 @@ func collect_animal(animal_node: Node2D) -> void:
 		return
 
 	if animal_node.stats.tag == current_animal:
+		animal_status = animal_node.stats
 		space_in_house += 1
 		space_label.text = str(space_in_house) + "/" + str(max_space_in_house)
 		print("Right Animal.")
 		spawn_animal_without_mouse()
 	else:
+		#Global.lives -= 1
 		print("Wrong Animal.")
 
 	if Global.currently_dragged == animal_node:
 		Global.currently_dragged = null
 	animal_node.queue_free()
 
-func _on_body_entered(body: Node2D) -> void:
-	if not (body is RigidBody2D):
-		return
-		
-	var parent_node = body.get_parent()
-	if not parent_node or not ("stats" in parent_node) or parent_node.is_queued_for_deletion():
-		return
-
-	var parent_stats = parent_node.stats
-	if parent_stats.tag == current_animal:
-		space_in_house += 1
-		space_label.text = str(space_in_house) + "/" + str(max_space_in_house)
-		print("Right Animal.")
-		spawn_animal_without_mouse()
-	else:
-		print("Wrong Animal.")
-
-	parent_node.queue_free()
-
 func spawn_animal_without_mouse() -> void:
-	Global.score += 1
+	Global.score += animal_status.points
+	print(str(animal_status.points))
 
 	var spawned_animal = animal_scene.instantiate()
 	spawned_animal.position = Vector2.ZERO
 	spawned_animal.stats = animal_status
 	
-	var timer = spawned_animal.get_node_or_null("Timer")
-	if timer:
-		timer.stop()
+	spawned_animal.get_node("Timer").stop()
 		
 	var rigid_body = spawned_animal.get_node_or_null("RigidBody2D")
 	if rigid_body:
@@ -142,3 +112,13 @@ func spawn_animal_without_mouse() -> void:
 		collision_shape.shape.size *= 0.3
 
 	add_child.call_deferred(spawned_animal)
+	await get_tree().process_frame
+	spawned_animal.get_node("Timer").stop()
+
+func getAnimals() -> Array:
+	var animals:Array[AnimalStats]
+	var dir := "res://Resources/Animals/"
+	for fileName in DirAccess.get_files_at(dir):
+		if fileName.get_extension() == "tres":
+			animals.append( load(dir.path_join(fileName)))
+	return animals
