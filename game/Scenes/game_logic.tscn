@@ -7,8 +7,6 @@
 script = ExtResource("1_4o3tx")
 
 [node name="Timer" type="Timer" parent="." unique_id=1160747785]
-wait_time = 5.0
-autostart = true
 ignore_time_scale = true
 
 [node name="explosion" type="AudioStreamPlayer" parent="." unique_id=30814143]
