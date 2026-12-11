@@ -6,6 +6,8 @@ var lives = 3
 
 var roundTime = 15
 
+var round = 1
+
 var engineSpeed = 1.0
 
 var currently_dragged: Node2D = null

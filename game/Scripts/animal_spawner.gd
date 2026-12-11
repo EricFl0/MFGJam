@@ -55,6 +55,7 @@ func _on_timer_timeout() -> void:
 func spawn_animal(stats: AnimalStats):
 	var spawned_animal = animal_scene.instantiate()
 	spawned_animal.stats = stats
+
 	var collision_shape: CollisionShape2D = spawned_animal.get_node("RigidBody2D/CollisionShape2D")
 	var spawn_position := Vector2.ZERO
 	var position_found := false
@@ -73,6 +74,7 @@ func spawn_animal(stats: AnimalStats):
 
 	spawned_animal.position = spawn_position
 	get_tree().current_scene.add_child(spawned_animal)
+
 	spawned_animal.deform()
 	spawned_animal._playSound()
 

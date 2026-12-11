@@ -6,7 +6,6 @@ const MAX_MUSIC_PITCH_SCALE := 1.3
 
 var gameover : bool = false
 
-var round : int = 1
 var horsebool : bool = false
 var mousebool : bool = false
 
@@ -25,19 +24,19 @@ func _process(_delta: float) -> void:
 		print(Global.score)
 
 func _on_timer_timeout() -> void: 
-	round += 1
-	print("Wave %d" % round)
+	Global.round += 1
+	print("Wave %d" % Global.round)
 	print("wait for signal to continue, upgrade time")
 	get_tree().paused = true
 	
-	if round > 3:
+	if Global.round > 3:
 		mousebool = true
 		for animal in getAnimals():
 			if animal.tag == "mouse":
 				animal.spawnable = true
 			
 	
-	if round > 6:
+	if Global.round > 6:
 		for animal in getAnimals():
 			if animal.tag == "horse":
 				animal.spawnable = true

@@ -10,27 +10,12 @@ var upgradesInField = {}
 
 
 var upgrade_list_positive: Array[SelectUpgrade] = [
-	preload("res://Resources/Upgrades/SpeedDownUpgrade.tres"),
-	preload("res://Resources/Upgrades/DecreasesSpawnChanceDogs.tres"),
-	preload("res://Resources/Upgrades/IncreasePointsUpgradeDog.tres"),
-	preload("res://Resources/Upgrades/IncreaseSizeUpgradeDog.tres"),
-	preload("res://Resources/Upgrades/IncreaseSpawnChanceDog.tres"),
-	preload("res://Resources/Upgrades/LifetimeUpgradeDog.tres"),
-	preload("res://Resources/Upgrades/SpeedDownUpgradeDog.tres")
-	
+
 	
 ]
 
 var upgrade_list_negative: Array[SelectUpgrade] = [
-	preload("res://Resources/Upgrades/SpeedUpUpgrade.tres"),
-	preload("res://Resources/Upgrades/DecreasePointsUpgradeDog.tres"),
-	preload("res://Resources/Upgrades/DecreaseSizeUpgradeDog.tres"),
-	preload("res://Resources/Upgrades/DecreasesSpawnChanceDogs.tres"),
-	preload("res://Resources/Upgrades/IncreaseSpawnChanceDog.tres"),
-	preload("res://Resources/Upgrades/LifetimeDowngradeDog.tres"),
-	preload("res://Resources/Upgrades/SpeedUpUpgradeDog.tres")
 
-	
 ]
 
 
@@ -38,7 +23,15 @@ func _ready() -> void:
 	$Panel/Field1/Button1.pressed.connect(_on_button_pressed.bind(1))
 	$Panel/Field2/Button2.pressed.connect(_on_button_pressed.bind(2))
 	$Panel/Field3/Button3.pressed.connect(_on_button_pressed.bind(3))
+	
+	upgrade_list_negative = getUpgrades("negative")
+	upgrade_list_positive = getUpgrades("positive")
+	
+	
 	_change_fields()
+	
+	
+	
 
 func _on_button_pressed(field_nr: int) -> void:
 	
@@ -89,3 +82,13 @@ func getAnimals() -> Array:
 		if fileName.get_extension() == "tres":
 			animals.append( load(dir.path_join(fileName)))
 	return animals
+	
+func getUpgrades(type: String) -> Array:
+	var upgrades:Array[SelectUpgrade]
+	var dir := "res://Resources/Upgrades/"
+	for fileName in DirAccess.get_files_at(dir):
+		if fileName.get_extension() == "tres":
+			var upgrade = load(dir.path_join(fileName)) as SelectUpgrade
+			if upgrade and upgrade.type == type:
+				upgrades.append(upgrade)
+	return upgrades

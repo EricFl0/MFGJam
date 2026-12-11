@@ -7,6 +7,6 @@ script = ExtResource("1_5o5l1")
 type = "positive"
 description = "Increases Points gained from Dogs by 50%"
 value = 1.5
-affect = "dog"
+affect = "cat"
 affectedStat = "points"
 metadata/_custom_type_script = "uid://bgqbkyh7u4y5t"
