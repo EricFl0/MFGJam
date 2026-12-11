@@ -103,6 +103,8 @@ scale = Vector2(10.081982, 0.375)
 texture = SubResource("GradientTexture2D_1247e")
 
 [node name="ScoreCounter" type="Label" parent="." unique_id=497070912]
+modulate = Color(0, 0, 0, 1)
+self_modulate = Color(0, 0, 0, 1)
 offset_left = 861.0
 offset_top = 67.0
 offset_right = 901.0
