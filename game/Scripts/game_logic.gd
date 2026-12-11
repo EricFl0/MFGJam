@@ -16,10 +16,10 @@ var mousebool : bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$Timer.start(Global.roundTime)
-	# mouse_house.visible = false
-	# mouse_house.process_mode = Node.PROCESS_MODE_DISABLED
-	# horse_house.visible = false
-	# horse_house.process_mode = Node.PROCESS_MODE_DISABLED
+	mouse_house.visible = false
+	mouse_house.process_mode = Node.PROCESS_MODE_DISABLED
+	horse_house.visible = false
+	horse_house.process_mode = Node.PROCESS_MODE_DISABLED
 	
 
 
@@ -33,6 +33,10 @@ func _process(_delta: float) -> void:
 
 func _on_timer_timeout() -> void: 
 	Global.round += 1
+	
+	if Global.lives < 3:
+		Global.lives += 1
+	
 	print("Wave %d" % Global.round)
 	print("wait for signal to continue, upgrade time")
 	get_tree().paused = true

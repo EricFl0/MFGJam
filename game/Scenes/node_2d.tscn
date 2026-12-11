@@ -43,10 +43,10 @@ visible = false
 [node name="GameLogic" parent="." unique_id=650271833 instance=ExtResource("7_wjtap")]
 
 [node name="Control" parent="." unique_id=304929429 node_paths=PackedStringArray("dog_house", "cat_house", "mouse_house", "horse_house") instance=ExtResource("1_6whob")]
-offset_left = 39.0
-offset_top = 37.0
-offset_right = 114.0
-offset_bottom = 79.0
+offset_left = 179.0
+offset_top = 19.0
+offset_right = 358.0
+offset_bottom = 55.0
 dog_house = NodePath("../Sammelpunkte/Hundehütte")
 cat_house = NodePath("../Sammelpunkte/Katzenhütte")
 mouse_house = NodePath("../Sammelpunkte/Mauseloch")
@@ -104,10 +104,10 @@ scale = Vector2(10.081982, 0.375)
 texture = SubResource("GradientTexture2D_1247e")
 
 [node name="ScoreCounter" type="Label" parent="." unique_id=497070912]
-offset_left = 1025.0
-offset_top = 36.0
-offset_right = 1065.0
-offset_bottom = 59.0
+offset_left = 861.0
+offset_top = 67.0
+offset_right = 901.0
+offset_bottom = 90.0
 script = ExtResource("8_chwn1")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=99138963]
@@ -122,14 +122,9 @@ script = ExtResource("11_p20hg")
 [node name="Sammelpunkte" type="Node" parent="." unique_id=738314965]
 
 [node name="Hundehütte" parent="Sammelpunkte" unique_id=1271083908 instance=ExtResource("6_tx0tn")]
-position = Vector2(1058, 82.00001)
+position = Vector2(1056, 82.00001)
 scale = Vector2(0.2, 0.2)
 stats = ExtResource("14_85gyg")
-
-[node name="Katzenhütte" parent="Sammelpunkte" unique_id=592913836 instance=ExtResource("6_tx0tn")]
-position = Vector2(94.000015, 86.00001)
-scale = Vector2(0.2, 0.2)
-stats = ExtResource("15_c32x4")
 
 [node name="Mauseloch" parent="Sammelpunkte" unique_id=1249494336 instance=ExtResource("6_tx0tn")]
 position = Vector2(95, 555.99994)
@@ -141,6 +136,10 @@ position = Vector2(1058.9999, 549.99994)
 scale = Vector2(0.2, 0.2)
 stats = ExtResource("17_hpu6p")
 
+[node name="Katzenhütte" parent="Sammelpunkte" unique_id=592913836 instance=ExtResource("6_tx0tn")]
+position = Vector2(94.000015, 86.00001)
+scale = Vector2(0.2, 0.2)
+
 [node name="Lansdscape" parent="." unique_id=216853786 instance=ExtResource("18_hpu6p")]
 show_behind_parent = true
-position = Vector2(-2, -6)
+position = Vector2(32, 27)

@@ -9,6 +9,6 @@ script = ExtResource("1_6eryt")
 animals = Array[Texture2D]([ExtResource("3_hdbuf"), ExtResource("4_gq13i")])
 
 [node name="Timer" type="Timer" parent="." unique_id=91796820]
-wait_time = 2.0
+wait_time = 3.0
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
