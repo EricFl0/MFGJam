@@ -5,6 +5,9 @@ extends Node
 var animal_stats: Array[AnimalStats] = [
 	preload("res://Resources/Animals/Dog1.tres"),
 	preload("res://Resources/Animals/Cat1.tres"),
+	preload("res://Resources/Animals/Cat2.tres"),
+	preload("res://Resources/Animals/Cat3.tres"),
+	preload("res://Resources/Animals/Dog2.tres"),
 	preload("res://Resources/Animals/Mouse1.tres"),
 	preload("res://Resources/Animals/Horse1.tres")
 ]
@@ -51,3 +54,4 @@ func spawn_animal(stats: AnimalStats):
 	get_tree().root.add_child(spawned_animal)
 	spawned_animal.position = Vector2(randf_range(200, 700), 500)
 	spawned_animal.deform()
+	spawned_animal._playSound()
