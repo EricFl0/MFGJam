@@ -85,7 +85,7 @@ func collect_animal(animal_node: Node2D) -> void:
 		print("Right Animal.")
 		spawn_animal_without_mouse()
 	else:
-		#Global.lives -= 1
+		Global.lives -= 1
 		print("Wrong Animal.")
 
 	if Global.currently_dragged == animal_node:
@@ -99,8 +99,7 @@ func spawn_animal_without_mouse() -> void:
 	var spawned_animal = animal_scene.instantiate()
 	spawned_animal.position = Vector2.ZERO
 	spawned_animal.stats = animal_status
-	
-	spawned_animal.get_node("Timer").stop()
+	spawned_animal.lifetime_enabled = false
 		
 	var rigid_body = spawned_animal.get_node_or_null("RigidBody2D")
 	if rigid_body:
@@ -112,8 +111,9 @@ func spawn_animal_without_mouse() -> void:
 		collision_shape.shape.size *= 0.3
 
 	add_child.call_deferred(spawned_animal)
+	
 	await get_tree().process_frame
-	spawned_animal.get_node("Timer").stop()
+	spawned_animal.get_node("RigidBody2D/CollisionShape2D").shape.size *= 0.3
 
 func getAnimals() -> Array:
 	var animals:Array[AnimalStats]

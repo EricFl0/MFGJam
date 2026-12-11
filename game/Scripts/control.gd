@@ -79,7 +79,7 @@ func _on_house_full(own_position: Vector2, animal_type: String) -> void:
 	if attempt_count >= 10 and is_house_position_free(fallback_position):
 		print("Could not find a free position for the new house after 10 attempts.")
 		new_house_position = fallback_position
-	else:
+	elif attempt_count >= 10:
 		new_house_position = last_fallback_option
 
 
@@ -98,7 +98,7 @@ func update_stopwatch_label():
 
 func is_house_position_free(position: Vector2) -> bool:
 	var shape := RectangleShape2D.new()
-	shape.size = Vector2(600, 600) 
+	shape.size = Vector2(62, 62) 
 
 	var query := PhysicsShapeQueryParameters2D.new()
 	query.shape = shape

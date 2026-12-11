@@ -8,6 +8,8 @@ var mouse_inside := false
 
 @export var stats: AnimalStats
 
+var lifetime_enabled := true
+
 @onready var timer: Timer = $Timer
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var body: RigidBody2D = $RigidBody2D
@@ -35,23 +37,24 @@ func _ready() -> void:
 	rect.size = sprite.get_rect().size * sprite.scale * 1.2
 	collision.shape = rect
 	
-	#timer.wait_time = stats.lifetime
-	timer.start(stats.lifetime)
+	if lifetime_enabled:
+		timer.start(stats.lifetime)
 	
 	var random_dir = Vector2(randf_range(-1, 1), randf_range(-1, 1)).normalized()
 	body.linear_velocity = random_dir * speed
 
 func _physics_process(_delta: float) -> void:
-	var remaining_time = timer.time_left
 	if dragging:
 		body.collision_layer = 2
 		body.collision_mask = 2
 		body.gravity_scale = 0.0
 		body.linear_velocity = Vector2.ZERO
 		body.global_position = get_global_mouse_position() + mouse_offset
-		timer.stop()
+		if lifetime_enabled:
+			timer.stop()
 	else:
-		timer.start(remaining_time)
+		if lifetime_enabled and not timer.is_stopped():
+			timer.start(timer.time_left)
 		body.collision_layer = 1
 		body.collision_mask = 1
 		if body.linear_velocity.length() < 10.0:
@@ -130,7 +133,8 @@ func stop_dragging() -> void:
 	dragging = false
 	if Global.currently_dragged == self:
 		Global.currently_dragged = null
-	timer.start()
+	if lifetime_enabled:
+		timer.start()
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_MOUSE_EXIT or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
