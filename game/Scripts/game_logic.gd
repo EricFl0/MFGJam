@@ -16,10 +16,10 @@ var mousebool : bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$Timer.start(Global.roundTime)
-	# mouse_house.visible = false
-	# mouse_house.process_mode = Node.PROCESS_MODE_DISABLED
-	# horse_house.visible = false
-	# horse_house.process_mode = Node.PROCESS_MODE_DISABLED
+	mouse_house.visible = false
+	mouse_house.process_mode = Node.PROCESS_MODE_DISABLED
+	horse_house.visible = false
+	horse_house.process_mode = Node.PROCESS_MODE_DISABLED
 	
 
 

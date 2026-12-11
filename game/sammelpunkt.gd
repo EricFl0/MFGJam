@@ -15,8 +15,8 @@ var animal_stats: Array[AnimalStats] = []
 @onready var house_picture: Sprite2D = $GehegeBild
 @onready var space_label: Label = $CurrentSpaceLabel
 var current_animal: String
-var space_in_house: float = 0.0
-var max_space_in_house: float
+var space_in_house: int = 0
+var max_space_in_house: int
 var full_house_bonus: int
 var own_position := Vector2.ZERO
 var animal_status: AnimalStats
@@ -100,6 +100,7 @@ func spawn_animal_without_mouse() -> void:
 	spawned_animal.position = Vector2.ZERO
 	spawned_animal.stats = animal_status
 	spawned_animal.lifetime_enabled = false
+	
 		
 	var rigid_body = spawned_animal.get_node_or_null("RigidBody2D")
 	if rigid_body:
@@ -113,6 +114,7 @@ func spawn_animal_without_mouse() -> void:
 	add_child.call_deferred(spawned_animal)
 	
 	await get_tree().process_frame
+	spawned_animal.speed *= 0.3
 	spawned_animal.get_node("RigidBody2D/CollisionShape2D").shape.size *= 0.3
 
 func getAnimals() -> Array:
