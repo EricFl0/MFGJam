@@ -33,6 +33,10 @@ func _process(_delta: float) -> void:
 
 func _on_timer_timeout() -> void: 
 	Global.round += 1
+	
+	if Global.lives < 3:
+		Global.lives += 1
+	
 	print("Wave %d" % Global.round)
 	print("wait for signal to continue, upgrade time")
 	get_tree().paused = true
