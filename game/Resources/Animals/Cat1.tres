@@ -9,6 +9,7 @@ speed = 300.0
 texture = ExtResource("2_df8bu")
 tag = "cat"
 spawnRate = 1.0
+spawnable = true
 points = 100.0
 sizeScale = 0.6
 lifetime = 10.0

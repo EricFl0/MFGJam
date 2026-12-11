@@ -13,6 +13,10 @@
 [ext_resource type="Texture2D" uid="uid://csbo72ve5f0pa" path="res://assets/heart.png" id="10_2ooml"]
 [ext_resource type="Script" uid="uid://beg1xxq86lfxe" path="res://Scenes/live_index.gd" id="11_p20hg"]
 [ext_resource type="PackedScene" uid="uid://bauisfh1cc0r5" path="res://Scenes/Upgrade.tscn" id="12_p20hg"]
+[ext_resource type="Resource" uid="uid://b7q5q21eu805f" path="res://Resources/Houses/Dog_House.tres" id="14_85gyg"]
+[ext_resource type="Resource" uid="uid://c03fb7xqk6u6v" path="res://Resources/Houses/Cat_House.tres" id="15_c32x4"]
+[ext_resource type="Resource" uid="uid://basjpbhn4nawo" path="res://Resources/Houses/Mouse_House.tres" id="16_gwne5"]
+[ext_resource type="Resource" uid="uid://c2j81b4f8m4q0" path="res://Resources/Houses/Horse_House.tres" id="17_hpu6p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qabgp"]
 size = Vector2(1154, 23.5)
@@ -37,12 +41,15 @@ visible = false
 
 [node name="GameLogic" parent="." unique_id=650271833 instance=ExtResource("7_wjtap")]
 
-[node name="Control" parent="." unique_id=304929429 node_paths=PackedStringArray("current_house") instance=ExtResource("1_6whob")]
+[node name="Control" parent="." unique_id=304929429 node_paths=PackedStringArray("dog_house", "cat_house", "mouse_house", "horse_house") instance=ExtResource("1_6whob")]
 offset_left = 39.0
 offset_top = 37.0
 offset_right = 114.0
 offset_bottom = 79.0
-current_house = NodePath("../Sammelpunkt")
+dog_house = NodePath("../Sammelpunkte/Hundehütte")
+cat_house = NodePath("../Sammelpunkte/Katzenhütte")
+mouse_house = NodePath("../Sammelpunkte/Mauseloch")
+horse_house = NodePath("../Sammelpunkte/Pferdestall")
 
 [node name="Stopwatch" parent="." unique_id=1158866461 instance=ExtResource("3_tx0tn")]
 
@@ -53,7 +60,6 @@ current_house = NodePath("../Sammelpunkt")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=538035655]
 process_mode = 3
 stream = ExtResource("8_v7gqg")
-pitch_scale = 1.32
 autoplay = true
 
 [node name="Borders" type="StaticBody2D" parent="." unique_id=1558691549]
@@ -96,10 +102,6 @@ position = Vector2(-253.37659, 0.25)
 scale = Vector2(10.081982, 0.375)
 texture = SubResource("GradientTexture2D_1247e")
 
-[node name="Sammelpunkt" parent="." unique_id=1271083908 instance=ExtResource("6_tx0tn")]
-position = Vector2(959, 204)
-scale = Vector2(0.3, 0.3)
-
 [node name="ScoreCounter" type="Label" parent="." unique_id=497070912]
 offset_left = 1025.0
 offset_top = 36.0
@@ -115,3 +117,25 @@ offset_bottom = 64.0
 texture = ExtResource("10_2ooml")
 stretch_mode = 1
 script = ExtResource("11_p20hg")
+
+[node name="Sammelpunkte" type="Node" parent="." unique_id=738314965]
+
+[node name="Hundehütte" parent="Sammelpunkte" unique_id=1271083908 instance=ExtResource("6_tx0tn")]
+position = Vector2(959, 204)
+scale = Vector2(0.2, 0.2)
+stats = ExtResource("14_85gyg")
+
+[node name="Katzenhütte" parent="Sammelpunkte" unique_id=592913836 instance=ExtResource("6_tx0tn")]
+position = Vector2(234, 207)
+scale = Vector2(0.2, 0.2)
+stats = ExtResource("15_c32x4")
+
+[node name="Mauseloch" parent="Sammelpunkte" unique_id=1249494336 instance=ExtResource("6_tx0tn")]
+position = Vector2(252.99998, 476.99997)
+scale = Vector2(0.2, 0.2)
+stats = ExtResource("16_gwne5")
+
+[node name="Pferdestall" parent="Sammelpunkte" unique_id=1241640278 instance=ExtResource("6_tx0tn")]
+position = Vector2(956.99994, 478.99997)
+scale = Vector2(0.2, 0.2)
+stats = ExtResource("17_hpu6p")

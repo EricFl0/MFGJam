@@ -1,4 +1,8 @@
 extends Node
+
+const SPAWN_ATTEMPTS := 32
+const SPAWN_CLEARANCE := Vector2(12.0, 12.0)
+
 @export var animal_scene: PackedScene = preload("res://Scenes/animal.tscn")
 @export var animals: Array[Texture2D]
 
@@ -48,6 +52,45 @@ func _on_timer_timeout() -> void:
 func spawn_animal(stats: AnimalStats):
 	var spawned_animal = animal_scene.instantiate()
 	spawned_animal.stats = stats
+	var collision_shape: CollisionShape2D = spawned_animal.get_node("RigidBody2D/CollisionShape2D")
+	var spawn_position := Vector2.ZERO
+	var position_found := false
+
+	for _attempt in range(SPAWN_ATTEMPTS):
+		var candidate := Vector2(randf_range(200, 700), 500)
+		if is_animal_position_free(candidate, stats, collision_shape):
+			spawn_position = candidate
+			position_found = true
+			break
+
+	if not position_found:
+		push_warning("No free spawn position found for animal: %s" % stats.tag)
+		spawned_animal.free()
+		return
+
+	spawned_animal.position = spawn_position
 	get_tree().current_scene.add_child(spawned_animal)
-	spawned_animal.position = Vector2(randf_range(200, 700), 500)
 	spawned_animal.deform()
+
+func is_animal_position_free(
+	position: Vector2,
+	stats: AnimalStats,
+	collision_shape: CollisionShape2D
+) -> bool:
+	var size := collision_shape.shape.get_rect().size
+	size = Vector2(
+		size.x * collision_shape.scale.x,
+		size.y * collision_shape.scale.y
+	) * stats.sizeScale + SPAWN_CLEARANCE
+
+	var shape := RectangleShape2D.new()
+	shape.size = size
+
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = shape
+	query.transform = Transform2D(0.0, position)
+	query.collision_mask = 1 | 2
+	query.collide_with_areas = true
+	query.collide_with_bodies = true
+
+	return get_viewport().world_2d.direct_space_state.intersect_shape(query, 1).is_empty()
