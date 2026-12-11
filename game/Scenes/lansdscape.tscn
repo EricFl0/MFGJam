@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bxxk4uib70t7i"]
+
+[ext_resource type="Texture2D" uid="uid://cfc5lh1toqngh" path="res://assets/Landscape/Landscape.png" id="1_brobc"]
+[ext_resource type="Script" uid="uid://ciamh5efbf1py" path="res://Scripts/grass_generator.gd" id="2_6e684"]
+
+[node name="Lansdscape" type="Node2D" unique_id=216853786]
+
+[node name="BaseGrass" type="Sprite2D" parent="." unique_id=989794843]
+position = Vector2(550, 350)
+texture = ExtResource("1_brobc")
+
+[node name="GrassDetails" type="Node2D" parent="." unique_id=340817029]
+script = ExtResource("2_6e684")
+field_size = Vector2(1536, 2428)
+shadow_count = 90
+grass_count = 550
+detail_count = 300
+random_seed = 11650

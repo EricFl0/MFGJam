@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://csbo72ve5f0pa" path="res://assets/heart.png" id="10_2ooml"]
 [ext_resource type="Script" uid="uid://beg1xxq86lfxe" path="res://Scenes/live_index.gd" id="11_p20hg"]
 [ext_resource type="PackedScene" uid="uid://bauisfh1cc0r5" path="res://Scenes/Upgrade.tscn" id="12_p20hg"]
+[ext_resource type="PackedScene" uid="uid://bxxk4uib70t7i" path="res://Scenes/lansdscape.tscn" id="14_85gyg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qabgp"]
 size = Vector2(1154, 23.5)
@@ -114,3 +115,7 @@ offset_bottom = 64.0
 texture = ExtResource("10_2ooml")
 stretch_mode = 1
 script = ExtResource("11_p20hg")
+
+[node name="Lansdscape" parent="." unique_id=216853786 instance=ExtResource("14_85gyg")]
+show_behind_parent = true
+position = Vector2(-2, -6)
