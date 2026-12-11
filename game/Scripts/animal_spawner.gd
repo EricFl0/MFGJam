@@ -48,6 +48,6 @@ func _on_timer_timeout() -> void:
 func spawn_animal(stats: AnimalStats):
 	var spawned_animal = animal_scene.instantiate()
 	spawned_animal.stats = stats
-	get_tree().root.add_child(spawned_animal)
+	get_tree().current_scene.add_child(spawned_animal)
 	spawned_animal.position = Vector2(randf_range(200, 700), 500)
 	spawned_animal.deform()

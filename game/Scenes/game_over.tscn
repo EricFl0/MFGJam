@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ccpdqkgtks40" path="res://assets/game_over.png" id="1_ojehl"]
 
 [node name="Game Over" type="CanvasLayer" unique_id=164553433]
+process_mode = 3
 layer = 10
 visible = false
 script = ExtResource("1_8fo1c")

@@ -53,6 +53,7 @@ current_house = NodePath("../Sammelpunkt")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=538035655]
 process_mode = 3
 stream = ExtResource("8_v7gqg")
+pitch_scale = 1.32
 autoplay = true
 
 [node name="Borders" type="StaticBody2D" parent="." unique_id=1558691549]

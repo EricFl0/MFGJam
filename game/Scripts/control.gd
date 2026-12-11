@@ -33,7 +33,7 @@ func _on_house_full() -> void:
 	new_house.house_full_signal.connect(_on_house_full)
 	new_house.scale = Vector2(0.3, 0.3)
 	current_house = new_house
-	get_tree().root.add_child(current_house)
+	get_tree().current_scene.add_child(current_house)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
