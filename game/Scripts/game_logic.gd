@@ -3,7 +3,9 @@ extends Node
 
 var gameover : bool = false
 
-
+var round : int = 1
+var horsebool : bool = false
+var mousebool : bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -25,10 +27,23 @@ func _process(_delta: float) -> void:
 			#add game over screen with bool ig
 
 func _on_timer_timeout() -> void: 
-	
+	round += 1
+	print("Wave %d" % round)
 	print("wait for signal to continue, upgrade time")
 	get_tree().paused = true
-
+	
+	if round > 3:
+		mousebool = true
+		for animal in getAnimals():
+			if animal.tag == "mouse":
+				animal.spawnable = true
+			
+	
+	if round > 6:
+		for animal in getAnimals():
+			if animal.tag == "horse":
+				animal.spawnable = true
+	
 	var upgradeScreen = 	$"../CanvasLayer/Upgrade"
 	
 	upgradeScreen.visible = true
@@ -47,3 +62,10 @@ func _animal_fucking_explodes() -> void:
 func handleUpgrades() -> void:
 	pass
 	
+func getAnimals() -> Array:
+	var animals:Array[AnimalStats]
+	var dir := "res://Resources/Animals/"
+	for fileName in DirAccess.get_files_at(dir):
+		if fileName.get_extension() == "tres":
+			animals.append( load(dir.path_join(fileName)))
+	return animals

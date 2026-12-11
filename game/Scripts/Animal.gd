@@ -13,6 +13,7 @@ var mouse_inside := false
 @onready var body: RigidBody2D = $RigidBody2D
 @onready var explosionSFX: AudioStreamPlayer = $explosion
 @onready var explosionGIF: AnimatedSprite2D = $RigidBody2D/explosionGif
+@onready var sfx: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 var speed: float
 
@@ -25,6 +26,8 @@ func _ready() -> void:
 	self.scale = Vector2(stats.sizeScale, stats.sizeScale)
 	speed = stats.speed
 	sprite.texture = stats.texture
+	sfx.stream = stats.sfx
+	
 	#timer.wait_time = stats.lifetime
 	timer.start(stats.lifetime)
 	
@@ -129,3 +132,6 @@ func _exit_tree() -> void:
 	# Für den Fall, wenn Tier im Sammelpunkt ist
 	if Global.currently_dragged == self:
 		Global.currently_dragged = null
+
+func _playSound() -> void:
+	sfx.play()

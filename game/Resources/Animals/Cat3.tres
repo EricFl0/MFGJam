@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AnimalStats" format=3 uid="uid://diww03oagkwsl"]
+
+[ext_resource type="Script" uid="uid://cn4ur38w33bk1" path="res://Scripts/AnimalStats.gd" id="1_j48tw"]
+[ext_resource type="AudioStream" uid="uid://di7a4wj6rktpd" path="res://assets/sfx/zeep-glorp-green-alien-cat-meme.mp3" id="2_ajsqi"]
+[ext_resource type="Texture2D" uid="uid://uqjujefwmw0c" path="res://assets/gleepcat.png" id="2_j48tw"]
+
+[resource]
+script = ExtResource("1_j48tw")
+speed = 300.0
+texture = ExtResource("2_j48tw")
+tag = "cat"
+spawnRate = 1.0
+spawnable = true
+points = 100.0
+sizeScale = 1.0
+lifetime = 10.0
+sfx = ExtResource("2_ajsqi")
+metadata/_custom_type_script = "uid://cn4ur38w33bk1"
