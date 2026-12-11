@@ -42,6 +42,7 @@ func _ready() -> void:
 	body.linear_velocity = random_dir * speed
 
 func _physics_process(_delta: float) -> void:
+	var remaining_time = timer.time_left
 	if dragging:
 		body.collision_layer = 2
 		body.collision_mask = 2
@@ -50,6 +51,7 @@ func _physics_process(_delta: float) -> void:
 		body.global_position = get_global_mouse_position() + mouse_offset
 		timer.stop()
 	else:
+		timer.start(remaining_time)
 		body.collision_layer = 1
 		body.collision_mask = 1
 		if body.linear_velocity.length() < 10.0:

@@ -4,7 +4,7 @@ var score = 0
 
 var lives = 3
 
-var roundTime = 15
+var roundTime = 1500
 
 var round = 1
 

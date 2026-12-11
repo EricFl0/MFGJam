@@ -4,6 +4,10 @@ const MAX_MUSIC_PITCH_SCALE := 1.3
 
 @onready var background_audio: AudioStreamPlayer = $"../AudioStreamPlayer"
 
+@onready var dog_house = $"../Sammelpunkte/Hundehütte"
+@onready var cat_house = $"../Sammelpunkte/Katzenhütte"
+@onready var mouse_house = $"../Sammelpunkte/Mauseloch"
+@onready var horse_house = $"../Sammelpunkte/Pferdestall"
 var gameover : bool = false
 
 var horsebool : bool = false
@@ -12,6 +16,10 @@ var mousebool : bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$Timer.start(Global.roundTime)
+	# mouse_house.visible = false
+	# mouse_house.process_mode = Node.PROCESS_MODE_DISABLED
+	# horse_house.visible = false
+	# horse_house.process_mode = Node.PROCESS_MODE_DISABLED
 	
 
 
@@ -31,6 +39,8 @@ func _on_timer_timeout() -> void:
 	
 	if Global.round > 3:
 		mousebool = true
+		mouse_house.visible = true
+		mouse_house.process_mode = Node.PROCESS_MODE_INHERIT
 		for animal in getAnimals():
 			if animal.tag == "mouse":
 				animal.spawnable = true
