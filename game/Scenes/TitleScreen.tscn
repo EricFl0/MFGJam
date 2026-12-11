@@ -13,34 +13,35 @@ script = ExtResource("1_uebgo")
 
 [node name="PlayButton" type="Button" parent="." unique_id=1665376278]
 layout_mode = 0
-offset_left = 329.0
-offset_top = 194.0
-offset_right = 710.0
-offset_bottom = 429.0
+offset_left = 382.0
+offset_top = 170.0
+offset_right = 782.0
+offset_bottom = 270.0
 text = "Play"
 
 [node name="Label" type="Label" parent="." unique_id=2132801330]
+modulate = Color(0.15294118, 1, 0, 1)
 layout_mode = 0
-offset_left = 453.0
-offset_top = 119.0
-offset_right = 781.0
-offset_bottom = 247.0
+offset_left = 522.0
+offset_top = 116.0
+offset_right = 640.82
+offset_bottom = 145.0
 text = "Animal Factory"
 
 [node name="Story" type="Button" parent="." unique_id=1305874829]
 layout_mode = 0
-offset_left = 805.0
-offset_top = 430.0
-offset_right = 950.0
-offset_bottom = 551.0
+offset_left = 382.0
+offset_top = 285.0
+offset_right = 782.0
+offset_bottom = 335.0
 text = "Story"
 
 [node name="Credits" type="Button" parent="." unique_id=1690872002]
 layout_mode = 0
-offset_left = 71.0
-offset_top = 449.0
-offset_right = 235.0
-offset_bottom = 562.0
+offset_left = 382.0
+offset_top = 350.0
+offset_right = 782.0
+offset_bottom = 400.0
 text = "Credits"
 
 [connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
