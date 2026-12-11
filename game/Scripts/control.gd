@@ -22,10 +22,15 @@ var cat_fallback_pos : Vector2
 var mouse_fallback_pos : Vector2
 var horse_fallback_pos : Vector2
 var latest_pos : Vector2
+var last_second: int = -1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	stopwatch = get_tree().get_first_node_in_group("stopwatch")
+	stopwatch_label.label_settings.font_color = Color.BLACK
+	await get_tree().process_frame
+	stopwatch_label.pivot_offset = stopwatch_label.size / 2.0
+	
 
 	dog_house.dog_house_full_signal.connect(_on_house_full.bind("dog"))
 	dog_fallback_pos = dog_house.position
@@ -92,8 +97,44 @@ func _on_house_full(own_position: Vector2, animal_type: String) -> void:
 func _process(_delta: float) -> void:
 	update_stopwatch_label() 
 	
+func format_stopwatch_text(raw_text: String) -> String:
+	var parts := raw_text.replace(".", ":").split(":")
+	
+	if parts.size() == 3:
+		var minutes := int(parts[0])
+		var seconds := int(parts[1])
+		var ms_padded := parts[2].rpad(3, "0")
+		var tenth := int(round(float(ms_padded) / 100.0))
+		
+		if tenth >= 10:
+			tenth = 0
+			seconds += 1
+			if seconds >= 60:
+				seconds = 0
+				minutes += 1
+		
+		if minutes > 0:
+			return "%d:%02d.%d" % [minutes, seconds, tenth]
+		else:
+			return "%d.%d" % [seconds, tenth]
+			
+	return raw_text
+
+	
 func update_stopwatch_label():
-	stopwatch_label.text = stopwatch.time_to_string()
+	stopwatch_label.text = format_stopwatch_text(stopwatch.time_to_string())
+	var current_second: int = int(stopwatch.time)
+	
+	if current_second != last_second:
+		last_second = current_second
+		_animate_tick()
+		
+		
+func _animate_tick() -> void:
+	stopwatch_label.pivot_offset = stopwatch_label.size / 2.0
+	var tween := create_tween()
+	tween.tween_property(stopwatch_label, "scale", Vector2(1.2, 1.2), 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(stopwatch_label, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 
 
 func is_house_position_free(position: Vector2) -> bool:
