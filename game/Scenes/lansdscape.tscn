@@ -2,6 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://cfc5lh1toqngh" path="res://assets/Landscape/Landscape.png" id="1_brobc"]
 [ext_resource type="Script" uid="uid://ciamh5efbf1py" path="res://Scripts/grass_generator.gd" id="2_6e684"]
+[ext_resource type="Script" uid="uid://cr46s48300hou" path="res://Scripts/Environment.gd" id="3_j4vet"]
+[ext_resource type="PackedScene" uid="uid://b1vb0d7hcwt0" path="res://Scenes/tree.tscn" id="4_8owwd"]
+[ext_resource type="PackedScene" uid="uid://charajvcflpm8" path="res://Scenes/stone.tscn" id="5_f1idp"]
 
 [node name="Lansdscape" type="Node2D" unique_id=216853786]
 
@@ -16,3 +19,12 @@ shadow_count = 90
 grass_count = 550
 detail_count = 300
 random_seed = 11650
+
+[node name="Environment" type="Node2D" parent="." unique_id=1250393682]
+script = ExtResource("3_j4vet")
+tree_scene = ExtResource("4_8owwd")
+stone_scene = ExtResource("5_f1idp")
+tree_count = 5
+stone_count = 5
+spawn_area = Rect2(0, -24, 1152, 648)
+min_distance = 40.0

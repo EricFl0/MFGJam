@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://charajvcflpm8"]
+
+[ext_resource type="Shader" uid="uid://dengg1hpo6tqk" path="res://Weiss_wird_durchsichtig.gdshader" id="1_uu3e6"]
+[ext_resource type="Texture2D" uid="uid://cld6vpwgi0u5a" path="res://assets/Landscape/Stone 2.0.png" id="2_oaod5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1maf0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ikj4t"]
+shader = ExtResource("1_uu3e6")
+
+[node name="Stone" type="Node2D" unique_id=293705190]
+
+[node name="Stone" type="StaticBody2D" parent="." unique_id=1835216706]
+scale = Vector2(0.15, 0.15)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stone" unique_id=766579210]
+scale = Vector2(5.65, 3.39)
+shape = SubResource("RectangleShape2D_1maf0")
+
+[node name="Sprite2D" type="Sprite2D" parent="Stone" unique_id=1506220196]
+material = SubResource("ShaderMaterial_ikj4t")
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_oaod5")

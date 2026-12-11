@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b1vb0d7hcwt0"]
+
+[ext_resource type="Shader" uid="uid://dengg1hpo6tqk" path="res://Weiss_wird_durchsichtig.gdshader" id="1_rsuno"]
+[ext_resource type="Texture2D" uid="uid://clfrqwjvpt22p" path="res://assets/Landscape/Tree 2.0.png" id="2_l7sa7"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vanes"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0eb53"]
+shader = ExtResource("1_rsuno")
+
+[node name="Tree" type="Node2D" unique_id=357197572]
+
+[node name="Tree" type="StaticBody2D" parent="." unique_id=838112124]
+scale = Vector2(0.1, 0.1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tree" unique_id=653973489]
+position = Vector2(0, 50)
+scale = Vector2(8, 19.5)
+shape = SubResource("CapsuleShape2D_vanes")
+
+[node name="Sprite2D" type="Sprite2D" parent="Tree" unique_id=502413143]
+material = SubResource("ShaderMaterial_0eb53")
+texture = ExtResource("2_l7sa7")
