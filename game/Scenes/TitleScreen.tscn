@@ -22,11 +22,14 @@ text = "Play"
 [node name="Label" type="Label" parent="." unique_id=2132801330]
 modulate = Color(0.15294118, 1, 0, 1)
 layout_mode = 0
-offset_left = 522.0
-offset_top = 116.0
-offset_right = 640.82
-offset_bottom = 145.0
+offset_left = 382.0
+offset_top = 117.0
+offset_right = 782.0
+offset_bottom = 156.0
+theme_override_font_sizes/font_size = 42
 text = "Animal Factory"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Story" type="Button" parent="." unique_id=1305874829]
 layout_mode = 0
