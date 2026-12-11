@@ -14,6 +14,9 @@ var mouse_inside := false
 @onready var explosionSFX: AudioStreamPlayer = $explosion
 @onready var explosionGIF: AnimatedSprite2D = $RigidBody2D/explosionGif
 @onready var sfx: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var collision: CollisionShape2D = $RigidBody2D/CollisionShape2D
+
+
 
 var speed: float
 
@@ -27,6 +30,10 @@ func _ready() -> void:
 	speed = stats.speed
 	sprite.texture = stats.texture
 	sfx.stream = stats.sfx
+	
+	var rect := collision.shape.duplicate() as RectangleShape2D
+	rect.size = sprite.get_rect().size * sprite.scale * 1.2
+	collision.shape = rect
 	
 	#timer.wait_time = stats.lifetime
 	timer.start(stats.lifetime)
