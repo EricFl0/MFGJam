@@ -1,5 +1,8 @@
 extends Node
 
+const MAX_MUSIC_PITCH_SCALE := 1.3
+
+@onready var background_audio: AudioStreamPlayer = $"../AudioStreamPlayer"
 
 var gameover : bool = false
 
@@ -9,7 +12,7 @@ var mousebool : bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$Timer.wait_time = Global.roundTime
+	$Timer.start(Global.roundTime)
 	
 
 
@@ -18,13 +21,8 @@ func _process(_delta: float) -> void:
 	if Global.lives < 1 and !gameover:
 		print("Game over!!")
 		gameover = true
-		$"../Game Over".visible = true
+		$"../Game Over".show_game_over()
 		print(Global.score)
-		if $"../AudioStreamPlayer".pitch_scale > 0.01:
-			$"../AudioStreamPlayer".pitch_scale -= 0.01
-		if Engine.time_scale > 0:
-			Engine.time_scale -= 0.01
-			#add game over screen with bool ig
 
 func _on_timer_timeout() -> void: 
 	round += 1
@@ -51,7 +49,7 @@ func _on_timer_timeout() -> void:
 	get_tree().paused = false
 	#$Timer.start(Global.roundTime)
 	Engine.time_scale += 0.05
-	$"../AudioStreamPlayer".pitch_scale += 0.05
+	background_audio.pitch_scale = minf(background_audio.pitch_scale + 0.02, MAX_MUSIC_PITCH_SCALE)
 	pass
 
 

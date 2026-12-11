@@ -1,6 +1,10 @@
 extends Area2D
 
-signal house_full_signal
+
+signal dog_house_full_signal
+signal cat_house_full_signal
+signal mouse_house_full_signal
+signal horse_house_full_signal
 
 @onready var animal_scene: PackedScene = preload("res://Scenes/animal.tscn")
 
@@ -18,6 +22,7 @@ var animal_stats: Array[AnimalStats] = [
 var current_animal: String
 var space_in_house: float = 0.0
 var max_space_in_house: float
+var full_house_bonus: int
 var own_position := Vector2.ZERO
 var animal_status: AnimalStats
 
@@ -25,13 +30,14 @@ var animal_status: AnimalStats
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	own_position = position
+	scale = Vector2(0.2, 0.2)
 	
 	if stats:
 		house_picture.texture = stats.house_picture
 		current_animal = stats.current_animal
 		max_space_in_house = stats.max_space_in_house
 		space_label.text = str(space_in_house) + "/" + str(max_space_in_house)
-		
+		full_house_bonus = stats.full_house_bonus
 		match current_animal:
 			"dog":
 				animal_status = animal_stats[0]
@@ -50,8 +56,20 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if space_in_house >= max_space_in_house:
-		print("House is full!")
-		house_full_signal.emit()
+		print("House is full!" + str(Global.score))
+		Global.score += full_house_bonus
+		print("Full house bonus added!" + str(Global.score))
+		queue_free()
+		match current_animal:
+			"dog":
+				dog_house_full_signal.emit()
+			"cat":
+				cat_house_full_signal.emit()
+			"mouse":
+				mouse_house_full_signal.emit()
+			"horse":
+				horse_house_full_signal.emit()
+		
 
 	if Global.currently_dragged != null and is_instance_valid(Global.currently_dragged):
 		var dragged_animal = Global.currently_dragged

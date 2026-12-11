@@ -8,4 +8,5 @@ script = ExtResource("1_psquf")
 house_picture = ExtResource("1_u5m1m")
 current_animal = "horse"
 max_space_in_house = 1.0
+full_house_bonus = 35
 metadata/_custom_type_script = "uid://6pvo7iks1rep"
