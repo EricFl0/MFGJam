@@ -15,8 +15,13 @@ script = ExtResource("1_6lcr3")
 stopwatch_label = NodePath("Label")
 
 [node name="Label" type="Label" parent="." unique_id=1959619617]
-layout_mode = 0
-offset_right = 40.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -42.0
+offset_right = 42.0
 offset_bottom = 23.0
+grow_horizontal = 2
 text = "00:00:000"
 label_settings = SubResource("LabelSettings_qabgp")

@@ -61,10 +61,15 @@ visible = false
 [node name="GameLogic" parent="." unique_id=650271833 instance=ExtResource("7_wjtap")]
 
 [node name="Control" parent="." unique_id=304929429 node_paths=PackedStringArray("dog_house", "cat_house", "mouse_house", "horse_house") instance=ExtResource("1_6whob")]
-offset_left = 535.0
-offset_top = 16.0
-offset_right = 645.0
-offset_bottom = 62.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = 512.0
+offset_top = 20.0
+offset_right = 640.0
+offset_bottom = 54.0
+grow_vertical = 1
 dog_house = NodePath("../Sammelpunkte/Hundehütte")
 cat_house = NodePath("../Sammelpunkte/Katzenhütte")
 mouse_house = NodePath("../Sammelpunkte/Mauseloch")
@@ -122,13 +127,11 @@ scale = Vector2(10.081982, 0.375)
 texture = SubResource("GradientTexture2D_1247e")
 
 [node name="ScoreCounter" type="Label" parent="." unique_id=497070912]
-modulate = Color(0, 0, 0, 1)
-self_modulate = Color(0, 0, 0, 1)
-offset_left = 645.0
+offset_left = 631.0
 offset_top = 16.0
-offset_right = 806.0
-offset_bottom = 44.0
-theme_override_font_sizes/font_size = 28
+offset_right = 816.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 25
 horizontal_alignment = 2
 vertical_alignment = 1
 script = ExtResource("8_chwn1")
