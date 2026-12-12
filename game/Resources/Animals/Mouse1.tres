@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_2fp60")
-speed = 600.0
+speed = 450.0
 texture = ExtResource("2_bbgir")
 tag = "mouse"
 spawnRate = 1.0

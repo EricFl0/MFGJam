@@ -21,6 +21,7 @@ var lifetime_enabled := true
 
 
 var speed: float
+const HITBOX_PADDING := 1.15
 
 
 
@@ -33,9 +34,13 @@ func _ready() -> void:
 	sprite.texture = stats.texture
 	sfx.stream = stats.sfx
 	
+	var used := sprite.texture.get_image().get_used_rect()
+	var tex_size := sprite.texture.get_size()
 	var rect := collision.shape.duplicate() as RectangleShape2D
-	rect.size = sprite.get_rect().size * sprite.scale * 1.2
+	rect.size = Vector2(used.size) * sprite.scale * HITBOX_PADDING / collision.scale
 	collision.shape = rect
+	var used_center := Vector2(used.position) + Vector2(used.size) / 2.0
+	collision.position = (used_center - tex_size / 2.0) * sprite.scale
 	
 	if lifetime_enabled:
 		timer.start(stats.lifetime)
