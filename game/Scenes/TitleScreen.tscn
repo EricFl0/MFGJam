@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bxxk4uib70t7i" path="res://Scenes/lansdscape.tscn" id="2_i5sur"]
 [ext_resource type="Texture2D" uid="uid://ypmcksnphrwe" path="res://assets/wood.jpg" id="3_n15yj"]
 [ext_resource type="Script" uid="uid://cvglye2suoo" path="res://Scripts/squeezeTitle.gd" id="4_n15yj"]
+[ext_resource type="PackedScene" uid="uid://b6uv8r3ysb7f5" path="res://Scenes/mousehandler.tscn" id="6_i5sur"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3pbcj"]
 shader = ExtResource("2_8l4an")
@@ -87,6 +88,8 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_8l4an")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_g5dq2")
 theme_override_styles/hover = SubResource("StyleBoxTexture_n15yj")
 text = "Credits"
+
+[node name="Mousehandler" parent="." unique_id=112744079 instance=ExtResource("6_i5sur")]
 
 [connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="Story" to="." method="_on_story_pressed"]
