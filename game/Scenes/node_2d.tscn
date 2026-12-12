@@ -16,6 +16,7 @@
 [ext_resource type="Resource" uid="uid://b7q5q21eu805f" path="res://Resources/Houses/Dog_House.tres" id="14_85gyg"]
 [ext_resource type="Resource" uid="uid://basjpbhn4nawo" path="res://Resources/Houses/Mouse_House.tres" id="16_gwne5"]
 [ext_resource type="Resource" uid="uid://c2j81b4f8m4q0" path="res://Resources/Houses/Horse_House.tres" id="17_hpu6p"]
+[ext_resource type="Resource" uid="uid://c03fb7xqk6u6v" path="res://Resources/Houses/Cat_House.tres" id="17_op2xg"]
 [ext_resource type="PackedScene" uid="uid://bxxk4uib70t7i" path="res://Scenes/lansdscape.tscn" id="18_hpu6p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qabgp"]
@@ -140,6 +141,7 @@ stats = ExtResource("17_hpu6p")
 [node name="Katzenhütte" parent="Sammelpunkte" unique_id=592913836 instance=ExtResource("6_tx0tn")]
 position = Vector2(94.000015, 86.00001)
 scale = Vector2(0.2, 0.2)
+stats = ExtResource("17_op2xg")
 
 [node name="Lansdscape" parent="." unique_id=216853786 instance=ExtResource("18_hpu6p")]
 show_behind_parent = true
