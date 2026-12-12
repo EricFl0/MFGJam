@@ -1,6 +1,31 @@
 [gd_scene format=3 uid="uid://b540w62bbtdi7"]
 
 [ext_resource type="Script" uid="uid://cfqn66mremgg1" path="res://Scripts/title_screen.gd" id="1_uebgo"]
+[ext_resource type="Shader" uid="uid://uj771aj1abvp" path="res://Scenes/TitleScreen.gdshader" id="2_8l4an"]
+[ext_resource type="Texture2D" uid="uid://ypmcksnphrwe" path="res://assets/wood.jpg" id="3_n15yj"]
+[ext_resource type="Script" uid="uid://cvglye2suoo" path="res://Scripts/squeezeTitle.gd" id="4_n15yj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3pbcj"]
+shader = ExtResource("2_8l4an")
+shader_parameter/corner_radius = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8l4an"]
+texture = ExtResource("3_n15yj")
+modulate_color = Color(1.8665133, 1.8665133, 1.8665133, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g5dq2"]
+texture = ExtResource("3_n15yj")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8l4an"]
+load_path = "res://.godot/imported/wood.jpg-515a2891c21197d3168e41a3c8814a6d.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n15yj"]
+texture = SubResource("CompressedTexture2D_8l4an")
+modulate_color = Color(1.0835859, 1.0835859, 1.0835859, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vjb5l"]
+shader = ExtResource("2_8l4an")
+shader_parameter/corner_radius = 20.0
 
 [node name="TitleScreen" type="Control" unique_id=124587326]
 layout_mode = 3
@@ -11,40 +36,61 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_uebgo")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1101155526]
+modulate = Color(0, 1, 0, 1)
+light_mask = 512
+visibility_layer = 512
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
 [node name="PlayButton" type="Button" parent="." unique_id=1665376278]
+material = SubResource("ShaderMaterial_3pbcj")
 layout_mode = 0
 offset_left = 382.0
-offset_top = 170.0
+offset_top = 226.0
 offset_right = 782.0
-offset_bottom = 270.0
+offset_bottom = 326.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_8l4an")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_g5dq2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_n15yj")
 text = "Play"
 
 [node name="Label" type="Label" parent="." unique_id=2132801330]
-modulate = Color(0.15294118, 1, 0, 1)
+modulate = Color(0, 0, 0, 1)
 layout_mode = 0
 offset_left = 382.0
-offset_top = 117.0
+offset_top = 131.0
 offset_right = 782.0
-offset_bottom = 156.0
+offset_bottom = 176.0
 theme_override_font_sizes/font_size = 42
 text = "Animal Factory"
 horizontal_alignment = 1
 vertical_alignment = 1
+script = ExtResource("4_n15yj")
 
 [node name="Story" type="Button" parent="." unique_id=1305874829]
+material = SubResource("ShaderMaterial_vjb5l")
 layout_mode = 0
 offset_left = 382.0
-offset_top = 285.0
+offset_top = 341.0
 offset_right = 782.0
-offset_bottom = 335.0
+offset_bottom = 391.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_8l4an")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_g5dq2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_n15yj")
 text = "Story"
 
 [node name="Credits" type="Button" parent="." unique_id=1690872002]
+material = SubResource("ShaderMaterial_vjb5l")
 layout_mode = 0
 offset_left = 382.0
-offset_top = 350.0
+offset_top = 406.0
 offset_right = 782.0
-offset_bottom = 400.0
+offset_bottom = 456.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_8l4an")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_g5dq2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_n15yj")
 text = "Credits"
 
 [connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
