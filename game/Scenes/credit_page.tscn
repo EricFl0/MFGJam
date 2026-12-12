@@ -1,16 +1,23 @@
 [gd_scene format=3 uid="uid://dvr61yat3kyx7"]
 
 [ext_resource type="Script" uid="uid://cad46w8ea4its" path="res://Scripts/creditpage.gd" id="1_5behb"]
+[ext_resource type="PackedScene" uid="uid://bxxk4uib70t7i" path="res://Scenes/lansdscape.tscn" id="2_3hfuo"]
+[ext_resource type="PackedScene" uid="uid://b6uv8r3ysb7f5" path="res://Scenes/mousehandler.tscn" id="3_u5j4y"]
+[ext_resource type="Shader" uid="uid://uj771aj1abvp" path="res://Scenes/TitleScreen.gdshader" id="4_k182t"]
+[ext_resource type="Texture2D" uid="uid://ypmcksnphrwe" path="res://assets/wood.jpg" id="5_ymmha"]
+[ext_resource type="Texture2D" uid="uid://b5aqcaw4lwj5u" path="res://assets/creditMemes/IMG_9655.jpg" id="6_f8tpr"]
+[ext_resource type="Texture2D" uid="uid://dldod427w7j46" path="res://assets/creditMemes/IMG_9657.jpg" id="7_pklv1"]
+[ext_resource type="Texture2D" uid="uid://dkq4ki4p66wn7" path="res://assets/creditMemes/IMG_9658.jpg" id="8_ppk1v"]
+[ext_resource type="Texture2D" uid="uid://uqjujefwmw0c" path="res://assets/gleepcat.png" id="9_nt64y"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g5dq2"]
+shader = ExtResource("4_k182t")
+shader_parameter/corner_radius = 20.0
 
 [node name="CreditPage" type="Node2D" unique_id=569285110]
 script = ExtResource("1_5behb")
 
-[node name="creditText" type="Label" parent="." unique_id=1014949297]
-offset_left = 506.0
-offset_top = 302.0
-offset_right = 690.0
-offset_bottom = 325.0
-text = "Some credits here"
+[node name="Lansdscape" parent="." unique_id=216853786 instance=ExtResource("2_3hfuo")]
 
 [node name="resumeButton" type="Button" parent="." unique_id=2036259072]
 offset_left = 506.0
@@ -18,5 +25,54 @@ offset_top = 586.0
 offset_right = 687.0
 offset_bottom = 617.0
 text = "Go back to menu"
+
+[node name="Mousehandler" parent="." unique_id=112744079 instance=ExtResource("3_u5j4y")]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1377464374]
+material = SubResource("ShaderMaterial_g5dq2")
+offset_left = 77.0
+offset_top = 129.0
+offset_right = 1101.0
+offset_bottom = 1154.7144
+scale = Vector2(0.965, 0.35)
+texture = ExtResource("5_ymmha")
+stretch_mode = 1
+
+[node name="Label" type="Label" parent="." unique_id=474000557]
+offset_left = 457.0
+offset_top = 150.0
+offset_right = 687.0
+offset_bottom = 189.0
+theme_override_font_sizes/font_size = 29
+text = "The Developers"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Img9655" type="Sprite2D" parent="." unique_id=1806642389]
+position = Vector2(378, 310)
+rotation = 0.0011653346
+scale = Vector2(0.152, 0.152)
+texture = ExtResource("6_f8tpr")
+
+[node name="Img9657" type="Sprite2D" parent="." unique_id=1206394093]
+position = Vector2(192, 310)
+rotation = 0.006110818
+scale = Vector2(0.13003144, 0.13287039)
+texture = ExtResource("7_pklv1")
+
+[node name="Img9658" type="Sprite2D" parent="." unique_id=606461488]
+position = Vector2(570, 310)
+scale = Vector2(0.147, 0.147)
+texture = ExtResource("8_ppk1v")
+
+[node name="Gleepcat" type="Sprite2D" parent="." unique_id=870629410]
+position = Vector2(768.00006, 310)
+scale = Vector2(0.48748407, 0.48011035)
+texture = ExtResource("9_nt64y")
+
+[node name="Gleepcat2" type="Sprite2D" parent="." unique_id=529279835]
+position = Vector2(944.00006, 310)
+scale = Vector2(0.482, 0.482)
+texture = ExtResource("9_nt64y")
 
 [connection signal="pressed" from="resumeButton" to="." method="_on_resume_button_pressed"]
