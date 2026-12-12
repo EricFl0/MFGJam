@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://ch4g8bdhbv26c" path="res://Scenes/stopwatchLabel.tscn" id="1_6whob"]
 [ext_resource type="PackedScene" uid="uid://bnrjbadwfd1ms" path="res://Scenes/game_over.tscn" id="1_chwn1"]
+[ext_resource type="Shader" uid="uid://uj771aj1abvp" path="res://Scenes/TitleScreen.gdshader" id="2_op2xg"]
 [ext_resource type="PackedScene" uid="uid://camv6vbbu53xb" path="res://Scenes/stopwatch.tscn" id="3_tx0tn"]
 [ext_resource type="PackedScene" uid="uid://cf7irx0lg8hd7" path="res://Scenes/animal_spawner.tscn" id="4_wjtap"]
 [ext_resource type="PackedScene" uid="uid://b6uv8r3ysb7f5" path="res://Scenes/mousehandler.tscn" id="5_u7krg"]
@@ -19,6 +20,10 @@
 [ext_resource type="Resource" uid="uid://c03fb7xqk6u6v" path="res://Resources/Houses/Cat_House.tres" id="17_op2xg"]
 [ext_resource type="PackedScene" uid="uid://bxxk4uib70t7i" path="res://Scenes/lansdscape.tscn" id="18_hpu6p"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hpu6p"]
+shader = ExtResource("2_op2xg")
+shader_parameter/corner_radius = 20.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qabgp"]
 size = Vector2(1154, 23.5)
 
@@ -30,12 +35,25 @@ fill_from = Vector2(1, 0)
 
 [node name="Arena" type="StaticBody2D" unique_id=1967727552]
 
+[node name="Lansdscape" parent="." unique_id=216853786 instance=ExtResource("18_hpu6p")]
+show_behind_parent = true
+position = Vector2(32, 27)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1439733685]
+material = SubResource("ShaderMaterial_hpu6p")
+offset_left = 325.0
+offset_top = -28.0
+offset_right = 830.0
+offset_bottom = 58.0
+color = Color(0, 0, 0, 0.64705884)
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=875723820]
 
 [node name="Upgrade" parent="CanvasLayer" unique_id=113091334 instance=ExtResource("12_p20hg")]
 visible = false
 
 [node name="Game Over" parent="." unique_id=164553433 instance=ExtResource("1_chwn1")]
+visible = false
 
 [node name="PauseMenu" parent="." unique_id=2021268369 instance=ExtResource("9_chwn1")]
 visible = false
@@ -43,10 +61,10 @@ visible = false
 [node name="GameLogic" parent="." unique_id=650271833 instance=ExtResource("7_wjtap")]
 
 [node name="Control" parent="." unique_id=304929429 node_paths=PackedStringArray("dog_house", "cat_house", "mouse_house", "horse_house") instance=ExtResource("1_6whob")]
-offset_left = 179.0
-offset_top = 19.0
-offset_right = 358.0
-offset_bottom = 55.0
+offset_left = 535.0
+offset_top = 16.0
+offset_right = 645.0
+offset_bottom = 62.0
 dog_house = NodePath("../Sammelpunkte/Hundehütte")
 cat_house = NodePath("../Sammelpunkte/Katzenhütte")
 mouse_house = NodePath("../Sammelpunkte/Mauseloch")
@@ -106,17 +124,20 @@ texture = SubResource("GradientTexture2D_1247e")
 [node name="ScoreCounter" type="Label" parent="." unique_id=497070912]
 modulate = Color(0, 0, 0, 1)
 self_modulate = Color(0, 0, 0, 1)
-offset_left = 861.0
-offset_top = 67.0
-offset_right = 901.0
-offset_bottom = 90.0
+offset_left = 645.0
+offset_top = 16.0
+offset_right = 806.0
+offset_bottom = 44.0
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 2
+vertical_alignment = 1
 script = ExtResource("8_chwn1")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=99138963]
-offset_left = 855.0
-offset_top = 32.0
-offset_right = 952.0
-offset_bottom = 64.0
+offset_left = 359.0
+offset_top = 16.0
+offset_right = 456.0
+offset_bottom = 48.0
 texture = ExtResource("10_2ooml")
 stretch_mode = 1
 script = ExtResource("11_p20hg")
@@ -142,7 +163,3 @@ stats = ExtResource("17_hpu6p")
 position = Vector2(94.000015, 86.00001)
 scale = Vector2(0.2, 0.2)
 stats = ExtResource("17_op2xg")
-
-[node name="Lansdscape" parent="." unique_id=216853786 instance=ExtResource("18_hpu6p")]
-show_behind_parent = true
-position = Vector2(32, 27)

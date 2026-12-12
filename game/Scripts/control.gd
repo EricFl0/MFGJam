@@ -28,7 +28,9 @@ var last_second: int = -1
 func _ready() -> void:
 	stopwatch = get_tree().get_first_node_in_group("stopwatch")
 	stopwatch_label.label_settings.font_color = Color.BLACK
-	stopwatch_label.label_settings.font_size = 42
+	stopwatch_label.label_settings.font_size = 28
+	stopwatch_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	stopwatch_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER 
 	await get_tree().process_frame
 	stopwatch_label.pivot_offset = stopwatch_label.size / 2.0
 	
