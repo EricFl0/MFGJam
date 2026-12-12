@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cfqn66mremgg1" path="res://Scripts/title_screen.gd" id="1_uebgo"]
 [ext_resource type="Shader" uid="uid://uj771aj1abvp" path="res://Scenes/TitleScreen.gdshader" id="2_8l4an"]
+[ext_resource type="PackedScene" uid="uid://bxxk4uib70t7i" path="res://Scenes/lansdscape.tscn" id="2_i5sur"]
 [ext_resource type="Texture2D" uid="uid://ypmcksnphrwe" path="res://assets/wood.jpg" id="3_n15yj"]
 [ext_resource type="Script" uid="uid://cvglye2suoo" path="res://Scripts/squeezeTitle.gd" id="4_n15yj"]
 
@@ -36,13 +37,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_uebgo")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1101155526]
-modulate = Color(0, 1, 0, 1)
-light_mask = 512
-visibility_layer = 512
-layout_mode = 0
-offset_right = 1152.0
-offset_bottom = 648.0
+[node name="Lansdscape" parent="." unique_id=216853786 instance=ExtResource("2_i5sur")]
 
 [node name="PlayButton" type="Button" parent="." unique_id=1665376278]
 material = SubResource("ShaderMaterial_3pbcj")
