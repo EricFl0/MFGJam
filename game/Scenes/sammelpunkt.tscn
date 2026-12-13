@@ -35,6 +35,8 @@ shape = SubResource("RectangleShape2D_pjbv1")
 
 [node name="Abbouncer" type="StaticBody2D" parent="." unique_id=490047282]
 scale = Vector2(20.5, 20.5)
+collision_layer = 8
+collision_mask = 8
 physics_material_override = SubResource("PhysicsMaterial_pjbv1")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Abbouncer" unique_id=71520292]

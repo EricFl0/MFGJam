@@ -23,7 +23,7 @@ var lifetime_enabled := true
 var speed: float
 const HITBOX_PADDING := 1.15
 
-
+var in_house := false
 
 
 func _ready() -> void:
@@ -60,8 +60,9 @@ func _physics_process(_delta: float) -> void:
 	else:
 		if lifetime_enabled and not timer.is_stopped():
 			timer.start(timer.time_left)
-		body.collision_layer = 1
-		body.collision_mask = 1
+		if not in_house:
+			body.collision_layer = 1
+			body.collision_mask = 1
 		if body.linear_velocity.length() < 10.0:
 			body.linear_velocity = Vector2(randf_range(-1, 1), randf_range(-1, 1)).normalized() * speed
 		else:

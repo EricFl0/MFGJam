@@ -41,7 +41,7 @@ func _on_timer_timeout() -> void:
 	print("wait for signal to continue, upgrade time")
 	get_tree().paused = true
 	
-	if Global.round > 3:
+	if Global.round > 3 and !mousebool:
 		mousebool = true
 		mouse_house.visible = true
 		mouse_house.process_mode = Node.PROCESS_MODE_INHERIT
@@ -50,7 +50,10 @@ func _on_timer_timeout() -> void:
 				animal.spawnable = true
 			
 	
-	if Global.round > 6:
+	if Global.round > 6 and !horsebool:
+		horsebool = true
+		horse_house.visible = true
+		horse_house.process_mode = Node.PROCESS_MODE_INHERIT
 		for animal in getAnimals():
 			if animal.tag == "horse":
 				animal.spawnable = true

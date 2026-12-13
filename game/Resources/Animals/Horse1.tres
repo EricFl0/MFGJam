@@ -2,14 +2,16 @@
 
 [ext_resource type="Script" uid="uid://cn4ur38w33bk1" path="res://Scripts/AnimalStats.gd" id="1_o0ui3"]
 [ext_resource type="Texture2D" uid="uid://bhti8xlmduaeo" path="res://assets/horse.png" id="2_kh4io"]
+[ext_resource type="AudioStream" uid="uid://dqouf268wmtgv" path="res://assets/horse-sound.mp3" id="2_nfydn"]
 
 [resource]
 script = ExtResource("1_o0ui3")
-speed = 1.0
+speed = 10.0
 texture = ExtResource("2_kh4io")
 tag = "horse"
-spawnRate = 1.0
-points = 1.0
+spawnRate = 0.7
+points = 200.0
 sizeScale = 1.0
-lifetime = 30.0
+lifetime = 15.0
+sfx = ExtResource("2_nfydn")
 metadata/_custom_type_script = "uid://cn4ur38w33bk1"

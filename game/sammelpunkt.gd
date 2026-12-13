@@ -21,6 +21,7 @@ var full_house_bonus: int
 var own_position := Vector2.ZERO
 var animal_status: AnimalStats
 
+const MAX_FILL = 0.35
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -63,6 +64,8 @@ func _process(_delta: float) -> void:
 		var dragged_animal = Global.currently_dragged
 		var animal_body: RigidBody2D = dragged_animal.get_node("RigidBody2D")
 		
+		
+		
 		var area_shape: CollisionShape2D = $Sammelarea
 		var shape_rect = area_shape.shape.get_rect()
 		
@@ -100,23 +103,38 @@ func spawn_animal_without_mouse() -> void:
 	spawned_animal.position = Vector2.ZERO
 	spawned_animal.stats = animal_status
 	spawned_animal.lifetime_enabled = false
+	spawned_animal.in_house = true
+	
+	
 	
 		
 	var rigid_body = spawned_animal.get_node_or_null("RigidBody2D")
 	if rigid_body:
 		rigid_body.input_pickable = false
+		rigid_body.collision_layer = 0
+		rigid_body.collision_mask = 0
+		rigid_body.set_collision_mask_value(4, true)
+
 		
 	var collision_shape = spawned_animal.get_node_or_null("RigidBody2D/CollisionShape2D")
 	if collision_shape:
-		collision_shape.shape = collision_shape.shape.duplicate()
-		collision_shape.shape.size *= 0.3
+		collision_shape.disabled = true
+		
+		
 
 	add_child.call_deferred(spawned_animal)
 	
 	await get_tree().process_frame
 	spawned_animal.speed *= 0.3
-	spawned_animal.get_node("RigidBody2D/CollisionShape2D").shape.size *= 0.3
-
+	
+	var area_shape: CollisionShape2D = $Sammelarea
+	var box_size: Vector2 = area_shape.shape.get_rect().size * area_shape.global_scale
+	var animal_size: Vector2 = collision_shape.shape.size * collision_shape.global_scale
+	var factor = min(0.3, MAX_FILL * box_size.x / animal_size.x, MAX_FILL * box_size.y / animal_size.y)
+		
+	collision_shape.shape.size *= factor
+	collision_shape.set_deferred("disabled", false)
+		
 func getAnimals() -> Array:
 	var animals:Array[AnimalStats]
 	var dir := "res://Resources/Animals/"
