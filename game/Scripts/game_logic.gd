@@ -39,6 +39,8 @@ func _on_timer_timeout() -> void:
 	
 	print("Wave %d" % Global.round)
 	print("wait for signal to continue, upgrade time")
+	if Global.currently_dragged != null and is_instance_valid(Global.currently_dragged):
+		Global.currently_dragged.stop_dragging()
 	get_tree().paused = true
 	
 	if Global.round > 3 and !mousebool:

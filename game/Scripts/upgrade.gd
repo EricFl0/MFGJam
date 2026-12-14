@@ -8,6 +8,8 @@ extends Control
 
 var upgradesInField = {}
 
+const UPGRADE_STATS := ["speed", "lifetime", "spawnRate", "points", "sizeScale", "spawnable"]
+static var base_values := {}
 
 var upgrade_list_positive: Array[SelectUpgrade] = [
 
@@ -20,6 +22,7 @@ var upgrade_list_negative: Array[SelectUpgrade] = [
 
 
 func _ready() -> void:
+	_reset_animal_stats()
 	$Panel/Field1/Button1.pressed.connect(_on_button_pressed.bind(1))
 	$Panel/Field2/Button2.pressed.connect(_on_button_pressed.bind(2))
 	$Panel/Field3/Button3.pressed.connect(_on_button_pressed.bind(3))
@@ -53,12 +56,33 @@ func _change_fields() -> void:
 	for i in range(1, 4):
 		var field := get_node("Panel/Field%d" % i)
 		var pos: SelectUpgrade = upgrade_list_positive.pick_random()
-		var neg: SelectUpgrade = upgrade_list_negative.pick_random()
+		var possible_negatives := upgrade_list_negative.filter(
+			func(n: SelectUpgrade) -> bool: return not _conflicts(pos, n))
+		if possible_negatives.is_empty():
+			possible_negatives = upgrade_list_negative
+		var neg: SelectUpgrade = possible_negatives.pick_random()
 		
 		field.find_child("PositiveField", true, false).text = pos.description
 		field.find_child("NegativeField", true, false).text = neg.description
 		
 		upgradesInField[i] = {"pos" : pos, "neg" : neg}
+
+func _conflicts(pos: SelectUpgrade, neg: SelectUpgrade) -> bool:
+	if pos.affectedStat != neg.affectedStat:
+		return false
+	return pos.affect == neg.affect or pos.affect == "all" or neg.affect == "all"
+
+func _reset_animal_stats() -> void:
+	for animal in getAnimals():
+		var key: String = animal.resource_path
+		if not base_values.has(key):
+			var snapshot := {}
+			for stat in UPGRADE_STATS:
+				snapshot[stat] = animal.get(stat)
+			base_values[key] = snapshot
+		else:
+			for stat in UPGRADE_STATS:
+				animal.set(stat, base_values[key][stat])
 
 func apply_effect(upgrade: SelectUpgrade) -> void:
 	
